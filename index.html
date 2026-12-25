@@ -1,864 +1,472 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1D4ED8" />
-  <title>Madi School</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icon-192.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F3F4FB; --card: #FFFFFF; --text: #111827; --muted: #6B7280;
-      --line: #E5E7EB; --primary: #10B981; --accent: #1D4ED8;
-      --accent-soft: #E6EDFF; --danger: #DC2626; --gris: #9CA3AF;
-      --shadow: 0 6px 20px rgba(17,24,39,.06);
-    }
-    /* Mode sombre */
-    body.nuit {
-      --bg: #0F172A; --card: #1E293B; --text: #F1F5F9; --muted: #94A3B8;
-      --line: #334155; --accent-soft: #1E3A8A; --gris: #64748B;
-      --shadow: 0 6px 20px rgba(0,0,0,.35);
-      color-scheme: dark;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); min-height: 100vh;
-    }
-    .app { width: 100%; max-width: 720px; margin: 0 auto; min-height: 100vh; }
-
-    .ecran { display: none; padding: calc(env(safe-area-inset-top, 0px) + 24px) 20px 130px; }
-    .ecran.actif { display: block; }
-
-    .entete { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .logo {
-      width: 56px; height: 56px; border-radius: 16px; background: var(--accent); color: #fff;
-      display: grid; place-items: center; font-size: 30px; font-weight: 800; flex-shrink: 0;
-    }
-    .entete h1 { font-size: 24px; font-weight: 800; }
-    .entete p { font-size: 15px; color: var(--muted); }
-    .trait {
-      height: 4px; border-radius: 4px; margin-bottom: 26px;
-      background: linear-gradient(90deg, #1D4ED8 0 33.3%, #FACC15 33.3% 66.6%, #DC2626 66.6% 100%);
-    }
-
-    .titre { font-size: clamp(26px, 6vw, 34px); font-weight: 800; letter-spacing: -.4px; margin-bottom: 18px; }
-    .sous-titre { font-size: 16px; color: var(--muted); margin-top: 4px; margin-bottom: 22px; }
-
-    .champ {
-      background: var(--card); border-radius: 16px; box-shadow: var(--shadow);
-      padding: 14px 18px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px;
-    }
-    .champ label { font-size: 13px; color: var(--muted); font-weight: 600; }
-    .champ input, .champ select {
-      border: none; outline: none; background: transparent; font: inherit;
-      font-size: 17px; font-weight: 500; color: var(--text); padding: 4px 0; width: 100%;
-    }
-
-    .btn {
-      width: 100%; height: 56px; border: none; border-radius: 18px;
-      font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; margin-top: 8px;
-    }
-    .btn:active { transform: scale(.98); }
-    .btn:disabled { cursor: default; }
-    .btn-vert { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(16,185,129,.25); }
-    .btn-gris { background: var(--line); color: var(--muted); }
-    .btn-rouge { background: var(--card); color: #DC2626; box-shadow: var(--shadow); margin-top: 16px; }
-    .lien {
-      display: block; width: 100%; margin-top: 18px; background: none; border: none;
-      font: inherit; font-size: 16px; font-weight: 600; color: var(--accent); cursor: pointer;
-    }
-    .erreur { color: #DC2626; font-size: 15px; text-align: center; min-height: 22px; margin-top: 10px; }
-
-    .bouton-retour {
-      background: none; border: none; font: inherit; font-size: 16px; font-weight: 600;
-      color: var(--accent); cursor: pointer; margin-bottom: 18px; padding: 0;
-    }
-
-    .bloc {
-      background: var(--card); border-radius: 20px; box-shadow: var(--shadow);
-      padding: 18px 20px; font-size: 16px; color: var(--muted); line-height: 1.5;
-    }
-    .ligne-haut { display: flex; justify-content: space-between; font-size: 16px; margin-bottom: 10px; }
-    .barre { height: 8px; background: var(--line); border-radius: 8px; margin-top: 10px; overflow: hidden; }
-    .barre span { display: block; height: 100%; background: var(--primary); border-radius: 8px; }
-    .sous-section { font-size: 19px; font-weight: 700; margin: 26px 2px 12px; }
-
-    /* Listes : une colonne sur téléphone, plusieurs sur tablette */
-    .liste { display: flex; flex-direction: column; gap: 12px; }
-    .item {
-      background: var(--card); border: none; border-radius: 18px; box-shadow: var(--shadow);
-      padding: 16px 18px; display: flex; align-items: center; gap: 14px;
-      width: 100%; text-align: left; font: inherit; color: var(--text); cursor: pointer;
-    }
-    .item .texte { flex: 1; min-width: 0; }
-    .titre-item { font-size: 17px; font-weight: 700; }
-    .sous { font-size: 14px; color: var(--muted); margin-top: 2px; }
-    .sous:empty { display: none; }
-    .fleche { width: 26px; height: 26px; flex-shrink: 0; color: var(--gris); }
-    .fleche.lue { color: var(--primary); }
-    .item.verrouille { opacity: .6; }
-
-    /* Image de livre à côté de chaque cours */
-    .couverture {
-      width: 52px; height: 68px; flex-shrink: 0; border-radius: 8px; overflow: hidden;
-      background: var(--accent-soft); color: var(--accent);
-      display: grid; place-items: center; box-shadow: 0 3px 10px rgba(0,0,0,.12);
-    }
-    .couverture img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .couverture svg { width: 26px; height: 26px; }
-
-    .entree { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 18px; }
-    .mot { font-size: 17px; font-weight: 800; }
-    .definition { font-size: 15px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
-    .recherche {
-      width: 100%; border: none; outline: none; background: var(--card); color: var(--text);
-      font: inherit; font-size: 17px; padding: 14px 18px; border-radius: 16px;
-      box-shadow: var(--shadow); margin-bottom: 16px;
-    }
-
-    /* Classes */
-    .chips { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 14px; }
-    .chip {
-      flex-shrink: 0; border: none; border-radius: 999px; padding: 10px 18px;
-      background: var(--card); box-shadow: var(--shadow); font: inherit; font-weight: 700;
-      color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 6px;
-    }
-    .chip.actif { background: var(--accent); color: #fff; }
-    .chip.verrou { color: var(--muted); }
-    .chip svg { width: 16px; height: 16px; }
-
-    /* Leçon */
-    .lecon-image {
-      width: 100%; max-height: 360px; object-fit: cover; border-radius: 18px;
-      margin-bottom: 18px; box-shadow: var(--shadow); display: none;
-    }
-    .lecon-texte p { font-size: 17px; line-height: 1.65; margin-bottom: 12px; color: var(--text); }
-    .lecon-texte p:last-child { margin-bottom: 0; }
-
-    /* Profil */
-    .carte-profil {
-      background: var(--card); border-radius: 24px; box-shadow: var(--shadow);
-      padding: 18px; display: flex; align-items: center; gap: 16px; margin-bottom: 26px;
-    }
-    .avatar-zone { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
-    .avatar {
-      width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
-      background: var(--accent-soft); color: var(--accent);
-      display: grid; place-items: center; font-size: 28px; font-weight: 800;
-    }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .modif {
-      position: absolute; right: -4px; bottom: -4px; width: 30px; height: 30px;
-      border-radius: 50%; background: var(--accent); color: #fff; border: 2px solid var(--card);
-      display: grid; place-items: center; font-size: 18px; font-weight: 800; cursor: pointer;
-    }
-    .cache { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-    .nom-complet { font-size: 22px; font-weight: 800; }
-    .badge {
-      display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 600;
-    }
-
-    /* Listes d'informations et réglages */
-    .infos { background: var(--card); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 18px; }
-    .ligne {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 18px 20px; border-bottom: 1px solid var(--line); font-size: 17px;
-    }
-    .ligne:last-child { border-bottom: none; }
-    .ligne > span:first-child { color: var(--muted); }
-    .ligne > span:last-child { font-weight: 500; text-align: right; word-break: break-all; }
-
-    .switch { position: relative; width: 52px; height: 30px; flex-shrink: 0; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .curseur {
-      position: absolute; inset: 0; background: var(--line); border-radius: 30px; transition: .2s;
-    }
-    .curseur::before {
-      content: ""; position: absolute; width: 24px; height: 24px; left: 3px; top: 3px;
-      background: #fff; border-radius: 50%; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2);
-    }
-    .switch input:checked + .curseur { background: var(--primary); }
-    .switch input:checked + .curseur::before { transform: translateX(22px); }
-
-    .segments { display: flex; background: var(--line); border-radius: 12px; padding: 3px; gap: 3px; }
-    .segments button {
-      border: none; background: transparent; font: inherit; font-size: 14px; font-weight: 600;
-      color: var(--muted); padding: 7px 10px; border-radius: 9px; cursor: pointer;
-    }
-    .segments button.actif { background: var(--card); color: var(--accent); box-shadow: var(--shadow); }
-
-    /* Barre du bas */
-    .nav {
-      display: none; position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: min(100%, 720px); background: var(--card); border-top: 1px solid var(--line);
-      justify-content: space-around; padding: 10px 0 calc(env(safe-area-inset-bottom, 0px) + 12px);
-    }
-    .nav.visible { display: flex; }
-    .nav button {
-      width: 20%; background: none; border: none; font: inherit; font-size: 11px; font-weight: 500;
-      color: var(--muted); display: flex; flex-direction: column; align-items: center;
-      gap: 4px; cursor: pointer; white-space: nowrap;
-    }
-    .nav button svg { width: 24px; height: 24px; }
-    .nav button.actif { color: var(--accent); font-weight: 700; }
-
-    /* Adaptation aux tablettes et ordinateurs */
-    @media (min-width: 600px) {
-      .ecran { padding-left: 32px; padding-right: 32px; }
-      .liste { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-      .liste > .bloc { grid-column: 1 / -1; }
-    }
-    @media (min-width: 1000px) {
-      .app { max-width: 960px; }
-      .nav { width: min(100%, 960px); }
-      .liste { grid-template-columns: repeat(3, 1fr); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D4ED8">
+<title>Madi School</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F7F5;--card:#FFF;--text:#17181C;--muted:#6B6E76;--line:#E7E7E3;--accent:#1D4ED8;--ok:#059669;--danger:#C62828}
+body.nuit{--bg:#111215;--card:#1A1C21;--text:#ECEDEF;--muted:#9A9DA6;--line:#2C2F36;--accent:#7AA2FF;--ok:#34D399;--danger:#F87171;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+.app{max-width:720px;margin:0 auto;min-height:100vh}
+.barre-haut{display:none;position:sticky;top:0;z-index:5;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;background:var(--bg);border-bottom:1px solid var(--line);font-weight:600}
+.connecte .barre-haut{display:flex}
+.ico{display:grid;place-items:center;width:38px;height:38px;border-radius:10px}
+.ecran{display:none;padding:28px 20px 120px}
+.ecran.actif{display:block}
+h1{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1.2;margin-bottom:20px}
+h2{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:28px 4px 10px}
+.surtitre{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px}
+.drapeau{height:3px;width:72px;margin:8px 0 28px;background:linear-gradient(90deg,#1D4ED8 33%,#FACC15 33% 66%,#DC2626 66%)}
+.champ{display:block;margin-bottom:14px;font-size:13px;font-weight:600;color:var(--muted)}
+.champ input,.champ select,.recherche{display:block;width:100%;margin-top:6px;padding:13px 14px;font-size:16px;font-weight:400;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px}
+.btn{width:100%;padding:15px;margin-top:10px;border-radius:12px;font-weight:600;background:var(--accent);color:#fff}
+body.nuit .btn{color:#0B1020}
+.btn.secondaire,body.nuit .btn.secondaire{background:var(--card);border:1px solid var(--line);color:var(--danger)}
+.btn:disabled{background:var(--line);color:var(--muted)}
+.lien{display:block;width:100%;margin-top:18px;color:var(--accent);font-weight:600}
+.erreur{color:var(--danger);text-align:center;margin-top:10px;font-size:14px}
+.retour{color:var(--accent);font-weight:600;margin-bottom:18px}
+.groupe{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rang{display:flex;align-items:center;gap:14px;width:100%;padding:16px;text-align:left;border-bottom:1px solid var(--line)}
+.rang:last-child{border-bottom:none}
+.rang .corps{flex:1;min-width:0}
+.rang .nom{font-weight:600;line-height:1.35}
+.meta{font-size:13px;color:var(--muted);margin-top:3px}
+.meta:empty{display:none}
+.num{width:28px;height:28px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:600;flex-shrink:0}
+.fleche{width:20px;height:20px;flex-shrink:0;color:var(--muted);opacity:.6}
+.fleche.lue{color:var(--ok);opacity:1}
+.jauge{height:6px;background:var(--line);border-radius:6px;margin-top:10px;overflow:hidden}
+.jauge span{display:block;height:100%;background:var(--ok)}
+.bloc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--muted);line-height:1.6}
+.total{font-size:44px;font-weight:700;color:var(--text);letter-spacing:-.03em}
+.puces{display:flex;gap:8px;overflow-x:auto}
+.puce{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;white-space:nowrap}
+.puce.actif{background:var(--text);color:var(--bg);border-color:var(--text)}
+.contenu{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.75}
+.contenu p{margin-bottom:16px}
+#imageLecon{width:100%;border-radius:14px;margin-bottom:20px}
+.avatar{position:relative;width:84px;height:84px;margin-bottom:20px}
+.avatar .photo{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--line);display:grid;place-items:center;font-size:28px;font-weight:600}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar label{position:absolute;right:-4px;bottom:-4px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;cursor:pointer}
+.info{display:flex;justify-content:space-between;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line)}
+.info:last-child{border:none}
+.info span:first-child{color:var(--muted)}
+.info span:last-child{font-weight:500;text-align:right;word-break:break-all}
+.nav{display:none;position:fixed;bottom:0;left:0;right:0;max-width:720px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 10px)}
+.connecte .nav{display:flex}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--muted)}
+.nav button.actif{color:var(--accent);font-weight:600}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.voile{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s}
+.tiroir{position:fixed;top:0;bottom:0;left:0;z-index:21;width:min(84%,320px);display:flex;flex-direction:column;background:var(--card);padding:calc(env(safe-area-inset-top,0px) + 20px) 16px 24px;transform:translateX(-100%);visibility:hidden;transition:.25s;overflow-y:auto}
+.menu-ouvert .voile{opacity:1;pointer-events:auto}
+.menu-ouvert .tiroir{transform:none;visibility:visible}
+.entree-menu{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;border-radius:10px;font-weight:600;background:var(--bg);margin-top:18px}
+.taille{display:flex;align-items:center;gap:12px;padding:0 4px}
+.taille input{flex:1;accent-color:var(--accent)}
+.segments{display:flex;gap:4px;padding:4px;background:var(--bg);border-radius:12px}
+.segments button{flex:1;padding:9px;border-radius:9px;font-weight:600;color:var(--muted)}
+.segments button.actif{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+@media(min-width:1000px){.app,.nav{max-width:860px}}
+</style>
 </head>
 <body>
-<div class="app" id="app">
 
-  <!-- Connexion (première page) -->
+<div class="app" id="app">
+  <header class="barre-haut">
+    <button class="ico" id="btnMenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    Madi School
+  </header>
+
   <section class="ecran actif" id="ecranConnexion">
-    <div class="entete">
-      <div class="logo">M</div>
-      <div><h1>Madi School</h1><p>Ton accompagnement scolaire</p></div>
-    </div>
-    <div class="trait"></div>
-    <h2 class="titre">Connexion</h2>
+    <h1>Madi School</h1><div class="drapeau"></div>
     <form id="formConnexion">
-      <div class="champ"><label for="connexionEmail">Email</label><input id="connexionEmail" type="email" required /></div>
-      <div class="champ"><label for="connexionMdp">Mot de passe</label><input id="connexionMdp" type="password" required /></div>
-      <button class="btn btn-vert" type="submit">Se connecter</button>
+      <label class="champ">Email<input id="connexionEmail" type="email" required></label>
+      <label class="champ">Mot de passe<input id="connexionMdp" type="password" required></label>
+      <button class="btn">Se connecter</button>
     </form>
     <p class="erreur" id="erreurConnexion"></p>
     <button class="lien" data-aller="ecranInscription">Créer un compte</button>
   </section>
 
-  <!-- Inscription -->
   <section class="ecran" id="ecranInscription">
-    <div class="entete">
-      <div class="logo">M</div>
-      <div><h1>Madi School</h1><p>Crée ton compte élève</p></div>
-    </div>
-    <div class="trait"></div>
-    <h2 class="titre">Inscription</h2>
+    <h1>Créer un compte</h1><div class="drapeau"></div>
     <form id="formInscription">
-      <div class="champ"><label for="insNom">Nom</label><input id="insNom" required /></div>
-      <div class="champ"><label for="insPostnom">Postnom</label><input id="insPostnom" required /></div>
-      <div class="champ"><label for="insClasse">Classe</label><select id="insClasse" required></select></div>
-      <div class="champ"><label for="insOption">Option</label><select id="insOption" required></select></div>
-      <div class="champ"><label for="insEmail">Gmail</label><input id="insEmail" type="email" required /></div>
-      <div class="champ"><label for="insMdp">Mot de passe (6 caractères minimum)</label><input id="insMdp" type="password" required minlength="6" /></div>
-      <button class="btn btn-vert" type="submit">Créer mon compte</button>
+      <label class="champ">Nom<input id="insNom" required></label>
+      <label class="champ">Postnom<input id="insPostnom" required></label>
+      <label class="champ">Classe<select id="insClasse"></select></label>
+      <label class="champ">Option<select id="insOption"></select></label>
+      <label class="champ">Gmail<input id="insEmail" type="email" required></label>
+      <label class="champ">Mot de passe (6 caractères minimum)<input id="insMdp" type="password" minlength="6" required></label>
+      <button class="btn">Créer mon compte</button>
     </form>
     <p class="erreur" id="erreurInscription"></p>
     <button class="lien" data-aller="ecranConnexion">J'ai déjà un compte</button>
   </section>
 
-  <!-- Accueil : progression uniquement -->
   <section class="ecran" id="ecranAccueil">
-    <h1 class="titre">Progression</h1>
-    <div class="bloc">
-      <div class="ligne-haut"><span>Progression globale</span><strong id="pourcentageGlobal">0 %</strong></div>
-      <div class="barre"><span id="barreGlobale" style="width: 0%"></span></div>
-    </div>
-    <h2 class="sous-section">Par matière</h2>
-    <div class="liste" id="listeProgression"></div>
+    <h1>Progression</h1>
+    <div class="bloc"><div class="total" id="pourcentage"></div><div class="jauge"><span id="jaugeGlobale"></span></div></div>
+    <div id="listeProgression"></div>
   </section>
 
-  <!-- Cours : classes puis matières -->
   <section class="ecran" id="ecranCours">
-    <h1 class="titre">Cours</h1>
-    <div class="chips" id="chipsClasses"></div>
-    <div class="liste" id="listeMatieres"></div>
+    <h1>Cours</h1>
+    <div class="puces" id="puces"></div>
+    <div id="listeCours"></div>
   </section>
 
-  <!-- Chapitres d'une matière -->
   <section class="ecran" id="ecranMatiere">
-    <button class="bouton-retour" data-retour>← Retour</button>
-    <h1 class="titre" id="titreMatiere"></h1>
-    <div class="liste" id="listeChapitres"></div>
+    <button class="retour" data-retour>← Retour</button>
+    <h1 id="titreMatiere"></h1>
+    <div id="listeChapitres"></div>
   </section>
 
-  <!-- Leçons d'un chapitre -->
   <section class="ecran" id="ecranChapitre">
-    <button class="bouton-retour" data-retour>← Retour</button>
-    <h1 class="titre" id="titreChapitre"></h1>
-    <div class="liste" id="listeLecons"></div>
+    <button class="retour" data-retour>← Retour</button>
+    <p class="surtitre" id="numChapitre"></p>
+    <h1 id="titreChapitre"></h1>
+    <div id="listeLecons"></div>
   </section>
 
-  <!-- Une leçon -->
   <section class="ecran" id="ecranLecon">
-    <button class="bouton-retour" data-retour>← Retour</button>
-    <h1 class="titre" id="titreLecon"></h1>
-    <img class="lecon-image" id="imageLecon" alt="" />
-    <div class="bloc lecon-texte" id="texteLecon"></div>
-    <button class="btn btn-vert" id="btnLue">Marquer comme lue</button>
+    <button class="retour" data-retour>← Retour</button>
+    <p class="surtitre" id="surtitreLecon"></p>
+    <h1 id="titreLecon"></h1>
+    <img id="imageLecon" alt="">
+    <div class="contenu" id="contenuLecon"></div>
+    <button class="btn" id="btnLue"></button>
   </section>
 
-  <!-- Dictionnaire scolaire -->
   <section class="ecran" id="ecranDictionnaire">
-    <h1 class="titre">Dictionnaire</h1>
-    <input class="recherche" id="rechercheDico" type="search" placeholder="Cherche un mot..." />
-    <div class="liste" id="listeDico"></div>
+    <button class="retour" data-retour>← Retour</button>
+    <h1>Dictionnaire</h1>
+    <p class="surtitre" id="optionDico"></p>
+    <input class="recherche" id="recherche" type="search" placeholder="Rechercher un mot">
+    <div id="listeDico" style="margin-top:16px"></div>
   </section>
 
-  <!-- Profil -->
   <section class="ecran" id="ecranProfil">
-    <h1 class="titre">Profil</h1>
-    <p class="sous-titre">Compte élève</p>
-    <div class="carte-profil">
-      <div class="avatar-zone">
-        <div class="avatar" id="avatar"></div>
-        <label class="modif" for="photoInput" title="Changer la photo">+</label>
-        <input type="file" id="photoInput" accept="image/*" class="cache" />
-      </div>
-      <div>
-        <div class="nom-complet" id="nomComplet"></div>
-        <span class="badge" id="badge"></span>
-      </div>
+    <h1>Profil</h1>
+    <div class="avatar">
+      <div class="photo" id="photo"></div>
+      <label for="photoInput" aria-label="Changer la photo">+</label>
+      <input type="file" id="photoInput" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0">
     </div>
-    <div class="infos">
-      <div class="ligne"><span>Nom</span><span id="profilNom"></span></div>
-      <div class="ligne"><span>Postnom</span><span id="profilPostnom"></span></div>
-      <div class="ligne"><span>Classe</span><span id="profilClasse"></span></div>
-      <div class="ligne"><span>Option</span><span id="profilOption"></span></div>
-      <div class="ligne"><span>Email</span><span id="profilEmail"></span></div>
-    </div>
-    <button class="btn btn-rouge" id="btnDeconnexion">Se déconnecter</button>
+    <div class="groupe" id="infos"></div>
+    <button class="btn secondaire" data-quitter>Se déconnecter</button>
   </section>
-
-  <!-- Paramètres -->
-  <section class="ecran" id="ecranParametres">
-    <h1 class="titre">Paramètres</h1>
-    <div class="infos">
-      <div class="ligne">
-        <span>Mode sombre</span>
-        <label class="switch">
-          <input type="checkbox" id="modeSombre" />
-          <div class="curseur"></div>
-        </label>
-      </div>
-      <div class="ligne">
-        <span>Taille de l'affichage</span>
-        <div class="segments">
-          <button data-taille="petite">Petite</button>
-          <button data-taille="normale">Normale</button>
-          <button data-taille="grande">Grande</button>
-        </div>
-      </div>
-    </div>
-    <button class="btn btn-rouge" id="btnQuitter">Se déconnecter</button>
-  </section>
-
 </div>
 
-<!-- Barre du bas -->
-<nav class="nav" id="nav">
-  <button class="actif" data-onglet="ecranAccueil">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
-    Accueil
-  </button>
-  <button data-onglet="ecranCours">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
-    Cours
-  </button>
-  <button data-onglet="ecranDictionnaire">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-    Dictionnaire
-  </button>
-  <button data-onglet="ecranProfil">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-    Profil
-  </button>
-  <button data-onglet="ecranParametres">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-    Paramètres
-  </button>
+<nav class="nav">
+  <button data-onglet="ecranAccueil"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Accueil</button>
+  <button data-onglet="ecranCours"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Cours</button>
+  <button data-onglet="ecranProfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profil</button>
 </nav>
+
+<div class="voile" id="voile"></div>
+<aside class="tiroir">
+  <strong style="font-size:18px">Madi School</strong>
+  <button class="entree-menu" id="btnDico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Dictionnaire</button>
+  <h2>Taille du texte</h2>
+  <div class="taille"><small>A</small><input type="range" id="taille" min="90" max="130" step="5"><span style="font-size:22px">A</span></div>
+  <h2>Thème</h2>
+  <div class="segments"><button data-theme-choix="clair">Clair</button><button data-theme-choix="sombre">Sombre</button></div>
+  <button class="btn secondaire" data-quitter style="margin-top:auto">Se déconnecter</button>
+</aside>
 
 <script src="cours.js"></script>
 <script>
-  const $ = (id) => document.getElementById(id);
-  const CLE_COMPTES = "madi_comptes";
-  const CLE_SESSION = "madi_session";
-  const CLE_REGLAGES = "madi_reglages";
-  const ZOOM = { petite: 0.9, normale: 1, grande: 1.15 };
+const $ = (id) => document.getElementById(id);
+const tous = (s) => document.querySelectorAll(s);
+const lire = (cle, defaut) => JSON.parse(localStorage.getItem(cle)) ?? defaut;
+const ecrire = (cle, v) => localStorage.setItem(cle, JSON.stringify(v));
 
-  let historique = [];
-  let classeAffichee = null;
-  let matiereCourante = null;   // { classe, matiere }
-  let chapitreCourant = null;   // { classe, matiere, c }
-  let leconCourante = null;     // { classe, matiere, c, l }
-  let reglages = JSON.parse(localStorage.getItem(CLE_REGLAGES) || '{"sombre":false,"taille":"normale"}');
+const comptes = () => lire("madi_comptes", []);
+const session = () => localStorage.getItem("madi_session");
+const moi = () => comptes().find((c) => c.email === session());
+const lues = () => lire("madi_lues_" + session(), []);
 
-  // ---------- Données ----------
-  const lireComptes = () => JSON.parse(localStorage.getItem(CLE_COMPTES) || "[]");
-  const sauverComptes = (comptes) => localStorage.setItem(CLE_COMPTES, JSON.stringify(comptes));
-  const compteCourant = () => lireComptes().find((c) => c.email === localStorage.getItem(CLE_SESSION));
+let historique = [], classeVue = null, matiere = null, chapitre = 0, lecon = 0;
+const reglages = lire("madi_reglages", {});
+if (typeof reglages.taille !== "number") reglages.taille = 100;
 
-  const lues = (compte) => JSON.parse(localStorage.getItem("madi_lues_" + compte.email) || "[]");
-  const idLecon = (option, classe, matiere, c, l) => [option, classe, matiere.nom, c, l].join("|");
-
-  function marquerLue(compte, id) {
-    const liste = lues(compte);
-    if (!liste.includes(id)) liste.push(id);
-    localStorage.setItem("madi_lues_" + compte.email, JSON.stringify(liste));
-  }
-
-  function matieresDe(option, classe) {
-    return (PROGRAMME[option] && PROGRAMME[option][classe]) || null;
-  }
-
-  const estVerrouillee = (classe, compte) => CLASSES.indexOf(classe) > CLASSES.indexOf(compte.classe);
-
-  function bilanChapitre(compte, classe, matiere, c) {
-    const idsLues = lues(compte);
-    const lecons = matiere.chapitres[c].lecons;
-    const faites = lecons.filter((_, l) => idsLues.includes(idLecon(compte.option, classe, matiere, c, l))).length;
-    return { total: lecons.length, faites };
-  }
-
-  function bilanMatiere(compte, classe, matiere) {
-    let total = 0, faites = 0;
-    matiere.chapitres.forEach((_, c) => {
-      const b = bilanChapitre(compte, classe, matiere, c);
-      total += b.total;
-      faites += b.faites;
+// ----- Cours et progression -----
+function coursDe(option, classe) {
+  const techniques = PROGRAMME[option]?.[classe] || [];
+  const noms = new Set(techniques.map((m) => m.nom));
+  return { techniques, generaux: GENERAUX.filter((m) => !noms.has(m.nom)) };
+}
+const idLecon = (c, l) => [moi().option, classeVue, matiere.nom, c, l].join("|");
+function bilan(classe, m, seulChapitre) {
+  const faites = lues();
+  let total = 0, lu = 0;
+  m.chapitres.forEach((ch, c) => {
+    if (seulChapitre !== undefined && c !== seulChapitre) return;
+    ch.lecons.forEach((_, l) => {
+      total++;
+      if (faites.includes([moi().option, classe, m.nom, c, l].join("|"))) lu++;
     });
-    return { total, faites };
+  });
+  return { total, lu, pct: total ? Math.round((lu / total) * 100) : 0, fini: total > 0 && lu === total };
+}
+const resume = (b) => (b.total ? `${b.lu} / ${b.total} leçons lues` : "");
+
+// ----- Affichage -----
+function element(balise, classe, texte) {
+  const e = document.createElement(balise);
+  if (classe) e.className = classe;
+  if (texte !== undefined) e.textContent = texte;
+  return e;
+}
+function rang({ titre, meta = "", num, pct, lue, action }) {
+  const r = element("button", "rang");
+  if (num) r.append(element("span", "num", num));
+  const corps = element("div", "corps");
+  corps.append(element("div", "nom", titre), element("div", "meta", meta));
+  if (pct !== undefined) {
+    const jauge = element("div", "jauge"), barre = element("span");
+    barre.style.width = pct + "%";
+    jauge.append(barre);
+    corps.append(jauge);
   }
+  r.append(corps);
+  r.insertAdjacentHTML("beforeend", `<svg class="fleche ${lue ? "lue" : ""}" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`);
+  r.onclick = action;
+  return r;
+}
+function groupe(lignes) {
+  const g = element("div", "groupe");
+  g.append(...lignes);
+  return g;
+}
 
-  const pourcentage = (b) => (b.total ? Math.round((b.faites / b.total) * 100) : 0);
-  const estComplete = (b) => b.total > 0 && b.faites === b.total;
-  const sousTitre = (b) => (b.total ? `${b.faites} / ${b.total} leçons lues` : "Leçons bientôt disponibles");
+const rendus = {
+  ecranAccueil() {
+    const classe = moi().classe;
+    const { techniques, generaux } = coursDe(moi().option, classe);
+    let total = 0, lu = 0;
+    const section = (titre, liste) => {
+      if (!liste.length) return [];
+      return [element("h2", "", titre), groupe(liste.map((m) => {
+        const b = bilan(classe, m);
+        total += b.total; lu += b.lu;
+        return rang({ titre: m.nom, pct: b.pct, lue: b.fini, action: () => { classeVue = classe; matiere = m; aller("ecranMatiere"); } });
+      }))];
+    };
+    $("listeProgression").replaceChildren(...section("Cours techniques", techniques), ...section("Cours généraux", generaux));
+    const pct = total ? Math.round((lu / total) * 100) : 0;
+    $("pourcentage").textContent = pct + " %";
+    $("jaugeGlobale").style.width = pct + "%";
+  },
 
-  // ---------- Icônes, images et cartes ----------
-  const FLECHE = (lue) =>
-    '<svg class="fleche' + (lue ? " lue" : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
-  const ICONE_CADENAS =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-  const ICONE_LIVRE =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
-
-  // Image du livre : livre-<nom en minuscules, sans accents, espaces en tirets>.jpg
-  function couvertureDe(nom) {
-    const slug = nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    return "livre-" + slug + ".jpg";
-  }
-
-  function carte({ titre, sous = "", pct = null, lue = false, couverture = null, onClick }) {
-    const b = document.createElement("button");
-    b.className = "item";
-    b.innerHTML =
-      (couverture ? '<div class="couverture"></div>' : "") +
-      '<div class="texte"><div class="titre-item"></div><div class="sous"></div>' +
-      (pct !== null ? '<div class="barre"><span></span></div>' : "") +
-      "</div>" + FLECHE(lue);
-    b.querySelector(".titre-item").textContent = titre;
-    b.querySelector(".sous").textContent = sous;
-    if (pct !== null) b.querySelector(".barre span").style.width = pct + "%";
-    if (couverture) {
-      const zone = b.querySelector(".couverture");
-      zone.innerHTML = ICONE_LIVRE;           // affiché tant que l'image n'existe pas
-      const img = new Image();
-      img.alt = "";
-      img.onload = () => { zone.innerHTML = ""; zone.appendChild(img); };
-      img.src = couverture;
-    }
-    b.addEventListener("click", onClick);
-    return b;
-  }
-
-  function afficherAvatar(el, compte) {
-    el.innerHTML = "";
-    if (compte.photo) {
-      const img = document.createElement("img");
-      img.src = compte.photo;
-      img.alt = "Photo de profil";
-      el.appendChild(img);
-    } else {
-      el.textContent = (compte.nom[0] + compte.postnom[0]).toUpperCase();
-    }
-  }
-
-  // ---------- Réglages : mode sombre et taille ----------
-  function appliquerReglages() {
-    document.body.classList.toggle("nuit", reglages.sombre);
-    $("app").style.zoom = ZOOM[reglages.taille];
-    $("nav").style.zoom = ZOOM[reglages.taille];
-    $("modeSombre").checked = reglages.sombre;
-    document.querySelectorAll("[data-taille]").forEach((b) =>
-      b.classList.toggle("actif", b.dataset.taille === reglages.taille)
-    );
-    localStorage.setItem(CLE_REGLAGES, JSON.stringify(reglages));
-  }
-
-  // ---------- Navigation ----------
-  const RENDUS = {
-    ecranAccueil: () => rendreAccueil(),
-    ecranCours: () => rendreCours(),
-    ecranMatiere: () => rendreMatiere(),
-    ecranChapitre: () => rendreChapitre(),
-    ecranLecon: () => rendreLecon(),
-    ecranDictionnaire: () => rendreDictionnaire(),
-    ecranProfil: () => rendreProfil(),
-    ecranParametres: () => appliquerReglages(),
-  };
-
-  function afficherEcran(id) {
-    if (RENDUS[id]) RENDUS[id]();
-    document.querySelectorAll(".ecran").forEach((e) => e.classList.toggle("actif", e.id === id));
-    window.scrollTo(0, 0);
-  }
-
-  function aller(id) {
-    const actif = document.querySelector(".ecran.actif");
-    if (actif && actif.id !== id) historique.push(actif.id);
-    afficherEcran(id);
-  }
-
-  function retour() {
-    afficherEcran(historique.pop() || "ecranAccueil");
-  }
-
-  function allerOnglet(id) {
-    historique = [];
-    classeAffichee = null;
-    document.querySelectorAll("[data-onglet]").forEach((b) => b.classList.toggle("actif", b.dataset.onglet === id));
-    afficherEcran(id);
-  }
-
-  // ---------- Pages ----------
-  function rendreAccueil() {
-    const compte = compteCourant();
-    const liste = $("listeProgression");
-    liste.innerHTML = "";
-    const matieres = matieresDe(compte.option, compte.classe);
-    if (!matieres) {
-      liste.innerHTML = '<div class="bloc">Le programme de ton option arrive bientôt.</div>';
-    }
-
-    let total = 0, faites = 0;
-    (matieres || []).forEach((m) => {
-      const b = bilanMatiere(compte, compte.classe, m);
-      total += b.total;
-      faites += b.faites;
-      liste.appendChild(carte({
-        titre: m.nom,
-        couverture: couvertureDe(m.nom),
-        pct: pourcentage(b),
-        lue: estComplete(b),
-        onClick: () => {
-          matiereCourante = { classe: compte.classe, matiere: m };
-          aller("ecranMatiere");
-        },
-      }));
-    });
-
-    const pct = total ? Math.round((faites / total) * 100) : 0;
-    $("pourcentageGlobal").textContent = pct + " %";
-    $("barreGlobale").style.width = pct + "%";
-  }
-
-  function rendreCours() {
-    const compte = compteCourant();
-    if (!classeAffichee) classeAffichee = compte.classe;
-
-    const chips = $("chipsClasses");
-    chips.innerHTML = "";
-    CLASSES.forEach((c) => {
-      const verrou = estVerrouillee(c, compte);
-      const b = document.createElement("button");
-      b.className = "chip" + (c === classeAffichee ? " actif" : "") + (verrou ? " verrou" : "");
-      b.textContent = c;
-      if (verrou) b.insertAdjacentHTML("beforeend", ICONE_CADENAS);
-      b.addEventListener("click", () => {
-        classeAffichee = c;
-        rendreCours();
-      });
-      chips.appendChild(b);
-    });
-
-    const liste = $("listeMatieres");
-    liste.innerHTML = "";
-    if (estVerrouillee(classeAffichee, compte)) {
-      liste.innerHTML = '<div class="bloc">Les cours de cette classe se débloquent quand tu y entres.</div>';
+  ecranCours() {
+    const compte = moi();
+    classeVue = classeVue || compte.classe;
+    const verrou = (c) => CLASSES.indexOf(c) > CLASSES.indexOf(compte.classe);
+    $("puces").replaceChildren(...CLASSES.map((c) => {
+      const p = element("button", "puce" + (c === classeVue ? " actif" : ""), c + (verrou(c) ? " 🔒" : ""));
+      p.onclick = () => { classeVue = c; rendus.ecranCours(); };
+      return p;
+    }));
+    if (verrou(classeVue)) {
+      const bloc = element("div", "bloc", "Les cours de cette classe se débloquent quand tu y entres.");
+      bloc.style.marginTop = "20px";
+      $("listeCours").replaceChildren(bloc);
       return;
     }
-    const matieres = matieresDe(compte.option, classeAffichee);
-    if (!matieres) {
-      liste.innerHTML = '<div class="bloc">Le programme de cette option arrive bientôt.</div>';
-      return;
-    }
-    matieres.forEach((m) => {
-      const b = bilanMatiere(compte, classeAffichee, m);
-      liste.appendChild(carte({
-        titre: m.nom,
-        sous: sousTitre(b),
-        couverture: couvertureDe(m.nom),
-        pct: pourcentage(b),
-        lue: estComplete(b),
-        onClick: () => {
-          matiereCourante = { classe: classeAffichee, matiere: m };
-          aller("ecranMatiere");
-        },
-      }));
-    });
-  }
+    const { techniques, generaux } = coursDe(compte.option, classeVue);
+    const section = (titre, liste) => liste.length ? [element("h2", "", titre), groupe(liste.map((m) => {
+      const b = bilan(classeVue, m);
+      return rang({ titre: m.nom, meta: resume(b), lue: b.fini, action: () => { matiere = m; aller("ecranMatiere"); } });
+    }))] : [];
+    $("listeCours").replaceChildren(...section("Cours techniques", techniques), ...section("Cours généraux", generaux));
+  },
 
-  function rendreMatiere() {
-    const compte = compteCourant();
-    const { classe, matiere } = matiereCourante;
+  ecranMatiere() {
     $("titreMatiere").textContent = matiere.nom;
+    $("listeChapitres").replaceChildren(matiere.chapitres.length
+      ? groupe(matiere.chapitres.map((ch, c) => {
+          const b = bilan(classeVue, matiere, c);
+          return rang({ num: c + 1, titre: ch.titre, meta: resume(b), lue: b.fini, action: () => { chapitre = c; aller("ecranChapitre"); } });
+        }))
+      : element("div", "bloc", "Les chapitres seront bientôt disponibles."));
+  },
 
-    const liste = $("listeChapitres");
-    liste.innerHTML = "";
-    if (!matiere.chapitres.length) {
-      liste.innerHTML = '<div class="bloc">Les chapitres de cette matière arrivent bientôt.</div>';
-      return;
-    }
-    matiere.chapitres.forEach((ch, c) => {
-      const b = bilanChapitre(compte, classe, matiere, c);
-      liste.appendChild(carte({
-        titre: ch.titre,
-        sous: sousTitre(b),
-        pct: pourcentage(b),
-        lue: estComplete(b),
-        onClick: () => {
-          chapitreCourant = { classe, matiere, c };
-          aller("ecranChapitre");
-        },
-      }));
-    });
-  }
+  ecranChapitre() {
+    const ch = matiere.chapitres[chapitre];
+    $("numChapitre").textContent = "Chapitre " + (chapitre + 1);
+    $("titreChapitre").textContent = ch.titre;
+    $("listeLecons").replaceChildren(ch.lecons.length
+      ? groupe(ch.lecons.map((le, l) => rang({ num: l + 1, titre: le.titre, lue: lues().includes(idLecon(chapitre, l)), action: () => { lecon = l; aller("ecranLecon"); } })))
+      : element("div", "bloc", "Les leçons seront bientôt disponibles."));
+  },
 
-  function rendreChapitre() {
-    const compte = compteCourant();
-    const { classe, matiere, c } = chapitreCourant;
-    const chapitre = matiere.chapitres[c];
-    $("titreChapitre").textContent = chapitre.titre;
-
-    const liste = $("listeLecons");
-    liste.innerHTML = "";
-    if (!chapitre.lecons.length) {
-      liste.innerHTML = '<div class="bloc">Les leçons de ce chapitre arrivent bientôt.</div>';
-      return;
-    }
-    const idsLues = lues(compte);
-    chapitre.lecons.forEach((lecon, l) => {
-      const lue = idsLues.includes(idLecon(compte.option, classe, matiere, c, l));
-      liste.appendChild(carte({
-        titre: `${l + 1}. ${lecon.titre}`,
-        sous: lue ? "Lue" : "Pas encore lue",
-        lue,
-        onClick: () => {
-          leconCourante = { classe, matiere, c, l };
-          aller("ecranLecon");
-        },
-      }));
-    });
-  }
-
-  function rendreLecon() {
-    const compte = compteCourant();
-    const { classe, matiere, c, l } = leconCourante;
-    const lecon = matiere.chapitres[c].lecons[l];
-    $("titreLecon").textContent = lecon.titre;
-
-    // L'image n'apparaît que si elle existe (sinon elle reste cachée)
+  ecranLecon() {
+    const ch = matiere.chapitres[chapitre], le = ch.lecons[lecon];
+    $("surtitreLecon").textContent = ch.titre;
+    $("titreLecon").textContent = le.titre;
     const img = $("imageLecon");
-    if (lecon.image) {
-      img.style.display = "block";
-      img.src = lecon.image;
+    img.style.display = le.image ? "block" : "none";
+    if (le.image) img.src = le.image;
+    $("contenuLecon").replaceChildren(...le.texte.map((t) => element("p", "", t)));
+    const lue = lues().includes(idLecon(chapitre, lecon));
+    $("btnLue").textContent = lue ? "Leçon lue ✓" : "Marquer comme lue";
+    $("btnLue").disabled = lue;
+  },
+
+  ecranDictionnaire() {
+    const option = moi().option, q = $("recherche").value.trim().toLowerCase();
+    $("optionDico").textContent = option;
+    const mots = (DICTIONNAIRE[option] || [])
+      .filter(([mot, def]) => (mot + " " + def).toLowerCase().includes(q))
+      .sort((a, b) => a[0].localeCompare(b[0], "fr"));
+    $("listeDico").replaceChildren(mots.length
+      ? groupe(mots.map(([mot, def]) => {
+          const r = element("div", "rang"), corps = element("div", "corps");
+          corps.append(element("div", "nom", mot), element("div", "meta", def));
+          r.append(corps);
+          return r;
+        }))
+      : element("div", "bloc", "Aucun mot trouvé."));
+  },
+
+  ecranProfil() {
+    const c = moi();
+    if (c.photo) {
+      const img = element("img");
+      img.src = c.photo;
+      img.alt = "Photo de profil";
+      $("photo").replaceChildren(img);
     } else {
-      img.style.display = "none";
-      img.removeAttribute("src");
+      $("photo").textContent = (c.nom[0] + c.postnom[0]).toUpperCase();
     }
+    $("infos").replaceChildren(...[["Nom", c.nom], ["Postnom", c.postnom], ["Classe", c.classe], ["Option", c.option], ["Email", c.email]].map(([k, v]) => {
+      const d = element("div", "info");
+      d.append(element("span", "", k), element("span", "", v));
+      return d;
+    }));
+  },
+};
 
-    const texte = $("texteLecon");
-    texte.innerHTML = "";
-    lecon.texte.forEach((paragraphe) => {
-      const p = document.createElement("p");
-      p.textContent = paragraphe;
-      texte.appendChild(p);
-    });
+// ----- Navigation -----
+function afficher(id) {
+  rendus[id]?.();
+  tous(".ecran").forEach((e) => e.classList.toggle("actif", e.id === id));
+  window.scrollTo(0, 0);
+}
+function aller(id) {
+  const actuel = document.querySelector(".ecran.actif").id;
+  if (actuel !== id) historique.push(actuel);
+  afficher(id);
+}
+function onglet(id) {
+  historique = [];
+  classeVue = null;
+  tous("[data-onglet]").forEach((b) => b.classList.toggle("actif", b.dataset.onglet === id));
+  afficher(id);
+}
+const menu = (ouvert) => document.body.classList.toggle("menu-ouvert", ouvert);
 
-    const lue = lues(compte).includes(idLecon(compte.option, classe, matiere, c, l));
-    const btn = $("btnLue");
-    btn.textContent = lue ? "Lue ✓" : "Marquer comme lue";
-    btn.className = "btn " + (lue ? "btn-gris" : "btn-vert");
-    btn.disabled = lue;
+// ----- Réglages -----
+function appliquer() {
+  document.body.classList.toggle("nuit", !!reglages.sombre);
+  $("app").style.zoom = reglages.taille / 100;
+  $("taille").value = reglages.taille;
+  tous("[data-theme-choix]").forEach((b) => b.classList.toggle("actif", (b.dataset.themeChoix === "sombre") === !!reglages.sombre));
+  ecrire("madi_reglages", reglages);
+}
+
+// ----- Compte -----
+async function hacher(texte) {
+  const octets = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte));
+  return [...new Uint8Array(octets)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function entrer(email) {
+  localStorage.setItem("madi_session", email);
+  document.body.classList.add("connecte");
+  onglet("ecranAccueil");
+}
+function quitter() {
+  localStorage.removeItem("madi_session");
+  menu(false);
+  document.body.classList.remove("connecte");
+  historique = [];
+  afficher("ecranConnexion");
+}
+
+CLASSES.forEach((c) => $("insClasse").add(new Option(c, c)));
+OPTIONS.forEach((o) => $("insOption").add(new Option(o, o)));
+
+$("formInscription").onsubmit = async (e) => {
+  e.preventDefault();
+  const liste = comptes(), email = $("insEmail").value.trim().toLowerCase();
+  if (liste.some((c) => c.email === email)) {
+    $("erreurInscription").textContent = "Cette adresse existe déjà.";
+    return;
   }
+  liste.push({ nom: $("insNom").value.trim(), postnom: $("insPostnom").value.trim(), classe: $("insClasse").value, option: $("insOption").value, email, mdp: await hacher($("insMdp").value) });
+  ecrire("madi_comptes", liste);
+  entrer(email);
+};
 
-  function rendreDictionnaire() {
-    const recherche = $("rechercheDico").value.trim().toLowerCase();
-    const liste = $("listeDico");
-    liste.innerHTML = "";
-    const resultats = DICTIONNAIRE
-      .filter((e) => !recherche || e.mot.toLowerCase().includes(recherche) || e.definition.toLowerCase().includes(recherche))
-      .sort((a, b) => a.mot.localeCompare(b.mot, "fr"));
-    if (!resultats.length) {
-      liste.innerHTML = '<div class="bloc">Aucun mot trouvé.</div>';
-      return;
-    }
-    resultats.forEach((e) => {
-      const div = document.createElement("div");
-      div.className = "entree";
-      div.innerHTML = '<div class="mot"></div><div class="definition"></div>';
-      div.querySelector(".mot").textContent = e.mot;
-      div.querySelector(".definition").textContent = e.definition;
-      liste.appendChild(div);
-    });
-  }
+$("formConnexion").onsubmit = async (e) => {
+  e.preventDefault();
+  const email = $("connexionEmail").value.trim().toLowerCase();
+  const mdp = await hacher($("connexionMdp").value);
+  if (comptes().some((c) => c.email === email && c.mdp === mdp)) entrer(email);
+  else $("erreurConnexion").textContent = "Email ou mot de passe incorrect.";
+};
 
-  function rendreProfil() {
-    const c = compteCourant();
-    afficherAvatar($("avatar"), c);
-    $("nomComplet").textContent = c.nom + " " + c.postnom;
-    $("badge").textContent = c.option + " · " + c.classe;
-    $("profilNom").textContent = c.nom;
-    $("profilPostnom").textContent = c.postnom;
-    $("profilClasse").textContent = c.classe;
-    $("profilOption").textContent = c.option;
-    $("profilEmail").textContent = c.email;
-  }
+$("photoInput").onchange = (e) => {
+  const fichier = e.target.files[0];
+  if (!fichier) return;
+  const url = URL.createObjectURL(fichier), img = new Image();
+  img.onload = () => {
+    const toile = document.createElement("canvas"), cote = Math.min(img.width, img.height);
+    toile.width = toile.height = 240;
+    toile.getContext("2d").drawImage(img, (img.width - cote) / 2, (img.height - cote) / 2, cote, cote, 0, 0, 240, 240);
+    const liste = comptes();
+    liste.find((c) => c.email === session()).photo = toile.toDataURL("image/jpeg", 0.85);
+    ecrire("madi_comptes", liste);
+    URL.revokeObjectURL(url);
+    rendus.ecranProfil();
+  };
+  img.onerror = () => alert("Cette image n'a pas pu être chargée.");
+  img.src = url;
+};
 
-  // ---------- Photo de profil (réduite pour rester légère) ----------
-  function reduireImage(fichier, taille) {
-    return new Promise((resolve, reject) => {
-      const lecteur = new FileReader();
-      lecteur.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const cote = Math.min(img.width, img.height);
-          const canvas = document.createElement("canvas");
-          canvas.width = canvas.height = taille;
-          canvas.getContext("2d").drawImage(
-            img,
-            (img.width - cote) / 2, (img.height - cote) / 2, cote, cote,
-            0, 0, taille, taille
-          );
-          resolve(canvas.toDataURL("image/jpeg", 0.85));
-        };
-        img.onerror = reject;
-        img.src = lecteur.result;
-      };
-      lecteur.onerror = reject;
-      lecteur.readAsDataURL(fichier);
-    });
-  }
+// ----- Boutons -----
+tous("[data-aller]").forEach((b) => (b.onclick = () => afficher(b.dataset.aller)));
+tous("[data-retour]").forEach((b) => (b.onclick = () => afficher(historique.pop() || "ecranAccueil")));
+tous("[data-onglet]").forEach((b) => (b.onclick = () => onglet(b.dataset.onglet)));
+tous("[data-quitter]").forEach((b) => (b.onclick = quitter));
+tous("[data-theme-choix]").forEach((b) => (b.onclick = () => { reglages.sombre = b.dataset.themeChoix === "sombre"; appliquer(); }));
+$("taille").oninput = (e) => { reglages.taille = Number(e.target.value); appliquer(); };
+$("btnMenu").onclick = () => menu(true);
+$("voile").onclick = () => menu(false);
+$("btnDico").onclick = () => { menu(false); aller("ecranDictionnaire"); };
+$("recherche").oninput = () => rendus.ecranDictionnaire();
+$("imageLecon").onerror = (e) => (e.target.style.display = "none");
+$("btnLue").onclick = () => {
+  ecrire("madi_lues_" + session(), [...new Set([...lues(), idLecon(chapitre, lecon)])]);
+  rendus.ecranLecon();
+};
 
-  $("photoInput").addEventListener("change", async (e) => {
-    const fichier = e.target.files[0];
-    if (!fichier) return;
-    try {
-      const photo = await reduireImage(fichier, 240);
-      const comptes = lireComptes();
-      const c = comptes.find((x) => x.email === localStorage.getItem(CLE_SESSION));
-      c.photo = photo;
-      sauverComptes(comptes);
-      rendreProfil();
-    } catch {
-      alert("Cette image n'a pas pu être chargée. Essaie une autre photo.");
-    }
-    e.target.value = "";
-  });
-
-  // ---------- Connexion et inscription ----------
-  async function hacher(texte) {
-    const octets = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte));
-    return Array.from(new Uint8Array(octets)).map((b) => b.toString(16).padStart(2, "0")).join("");
-  }
-
-  CLASSES.forEach((c) => $("insClasse").add(new Option(c, c)));
-  OPTIONS.forEach((o) => $("insOption").add(new Option(o, o)));
-
-  function ouvrirApp() {
-    $("nav").classList.add("visible");
-    allerOnglet("ecranAccueil");
-  }
-
-  function seDeconnecter() {
-    localStorage.removeItem(CLE_SESSION);
-    historique = [];
-    $("nav").classList.remove("visible");
-    afficherEcran("ecranConnexion");
-  }
-
-  $("formInscription").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = $("insEmail").value.trim().toLowerCase();
-    const comptes = lireComptes();
-    if (comptes.some((c) => c.email === email)) {
-      $("erreurInscription").textContent = "Cette adresse existe déjà";
-      return;
-    }
-    comptes.push({
-      nom: $("insNom").value.trim(),
-      postnom: $("insPostnom").value.trim(),
-      classe: $("insClasse").value,
-      option: $("insOption").value,
-      email,
-      mdp: await hacher($("insMdp").value)
-    });
-    sauverComptes(comptes);
-    localStorage.setItem(CLE_SESSION, email);
-    ouvrirApp();
-  });
-
-  $("formConnexion").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = $("connexionEmail").value.trim().toLowerCase();
-    const mdp = await hacher($("connexionMdp").value);
-    const trouve = lireComptes().find((c) => c.email === email && c.mdp === mdp);
-    if (!trouve) {
-      $("erreurConnexion").textContent = "Email ou mot de passe incorrect";
-      return;
-    }
-    localStorage.setItem(CLE_SESSION, email);
-    ouvrirApp();
-  });
-
-  // ---------- Boutons ----------
-  document.querySelectorAll("[data-aller]").forEach((b) =>
-    b.addEventListener("click", () => afficherEcran(b.dataset.aller))
-  );
-  document.querySelectorAll("[data-retour]").forEach((b) => b.addEventListener("click", retour));
-  document.querySelectorAll("[data-onglet]").forEach((b) =>
-    b.addEventListener("click", () => allerOnglet(b.dataset.onglet))
-  );
-  document.querySelectorAll("[data-taille]").forEach((b) =>
-    b.addEventListener("click", () => {
-      reglages.taille = b.dataset.taille;
-      appliquerReglages();
-    })
-  );
-  $("modeSombre").addEventListener("change", (e) => {
-    reglages.sombre = e.target.checked;
-    appliquerReglages();
-  });
-  $("btnLue").addEventListener("click", () => {
-    const compte = compteCourant();
-    const { classe, matiere, c, l } = leconCourante;
-    marquerLue(compte, idLecon(compte.option, classe, matiere, c, l));
-    rendreLecon();
-  });
-  $("imageLecon").addEventListener("error", () => { $("imageLecon").style.display = "none"; });
-  $("rechercheDico").addEventListener("input", rendreDictionnaire);
-  $("btnDeconnexion").addEventListener("click", seDeconnecter);
-  $("btnQuitter").addEventListener("click", seDeconnecter);
-
-  // ---------- Démarrage ----------
-  appliquerReglages();
-  if (localStorage.getItem(CLE_SESSION) && compteCourant()) ouvrirApp();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+// ----- Démarrage -----
+appliquer();
+if (moi()) entrer(session());
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
 </body>
 </html>
