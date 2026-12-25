@@ -47,7 +47,6 @@ body.nuit .btn{color:#0B1020}
 .jauge{height:6px;background:var(--line);border-radius:6px;margin-top:10px;overflow:hidden}
 .jauge span{display:block;height:100%;background:var(--ok)}
 .bloc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--muted);line-height:1.6}
-.total{font-size:44px;font-weight:700;color:var(--text);letter-spacing:-.03em}
 .puces{display:flex;gap:8px;overflow-x:auto}
 .puce{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;white-space:nowrap}
 .puce.actif{background:var(--text);color:var(--bg);border-color:var(--text)}
@@ -116,7 +115,6 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 
   <section class="ecran" id="ecranAccueil">
     <h1>Progression</h1>
-    <div class="bloc"><div class="total" id="pourcentage"></div><div class="jauge"><span id="jaugeGlobale"></span></div></div>
     <div id="listeProgression"></div>
   </section>
 
@@ -183,6 +181,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <h2>Thème</h2>
   <div class="segments"><button data-theme-choix="clair">Clair</button><button data-theme-choix="sombre">Sombre</button></div>
   <button class="btn secondaire" data-quitter style="margin-top:auto">Se déconnecter</button>
+  <small style="color:var(--muted);text-align:center;margin-top:10px">Version 3</small>
 </aside>
 
 <script src="cours.js"></script>
@@ -252,22 +251,20 @@ function groupe(lignes) {
 }
 
 const rendus = {
+  // Seuls les cours déjà commencés apparaissent
   ecranAccueil() {
-    const classe = moi().classe;
-    const { techniques, generaux } = coursDe(moi().option, classe);
-    let total = 0, lu = 0;
-    const section = (titre, liste) => {
-      if (!liste.length) return [];
-      return [element("h2", "", titre), groupe(liste.map((m) => {
+    const compte = moi(), commences = [];
+    CLASSES.slice(0, CLASSES.indexOf(compte.classe) + 1).forEach((classe) => {
+      const { techniques, generaux } = coursDe(compte.option, classe);
+      [...techniques, ...generaux].forEach((m) => {
         const b = bilan(classe, m);
-        total += b.total; lu += b.lu;
-        return rang({ titre: m.nom, pct: b.pct, lue: b.fini, action: () => { classeVue = classe; matiere = m; aller("ecranMatiere"); } });
-      }))];
-    };
-    $("listeProgression").replaceChildren(...section("Cours techniques", techniques), ...section("Cours généraux", generaux));
-    const pct = total ? Math.round((lu / total) * 100) : 0;
-    $("pourcentage").textContent = pct + " %";
-    $("jaugeGlobale").style.width = pct + "%";
+        if (!b.lu) return;
+        commences.push(rang({ titre: m.nom, meta: `${classe} · ${b.pct} %`, pct: b.pct, lue: b.fini, action: () => { classeVue = classe; matiere = m; aller("ecranMatiere"); } }));
+      });
+    });
+    $("listeProgression").replaceChildren(commences.length
+      ? groupe(commences)
+      : element("div", "bloc", "Tes cours apparaîtront ici dès que tu auras lu une première leçon."));
   },
 
   ecranCours() {
