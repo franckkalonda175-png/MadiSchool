@@ -1,7 +1,8 @@
 // ===== Programme de Madi School =====
-// Pour ajouter une leçon, copie un bloc { titre, image, texte } dans la matière voulue.
+// Structure : matière → chapitres → leçons.
+// Pour ajouter une leçon, copie un bloc { titre, image, texte } dans la liste "lecons" du chapitre.
 // Les images se mettent à la racine du dépôt MadiSchool, avec le nom indiqué (ex. comptabilite-1-1.jpg).
-// Les matières sont un premier jet : à vérifier avec le programme officiel de l'école.
+// Les matières et les titres de chapitres sont un premier jet : à vérifier avec le programme officiel.
 
 const CLASSES = ["1ère", "2ème", "3ème", "4ème"];
 
@@ -12,8 +13,24 @@ const OPTIONS = [
   "Scientifique",
 ];
 
-// Crée une liste de matières sans leçons pour l'instant
-const matieres = (noms) => noms.map((nom) => ({ nom, lecons: [] }));
+// Dictionnaire scolaire : ajoute un mot en copiant un bloc { mot, definition }
+const DICTIONNAIRE = [
+  { mot: "Actif", definition: "Ensemble des biens et des droits qu'une entreprise possède." },
+  { mot: "Amortissement", definition: "Diminution régulière de la valeur d'un bien au fil du temps." },
+  { mot: "Ampère (A)", definition: "Unité de l'intensité du courant électrique." },
+  { mot: "Bilan", definition: "Document qui présente, à une date donnée, l'actif et le passif d'une entreprise." },
+  { mot: "Créance", definition: "Somme qu'une personne ou une entreprise doit recevoir d'un tiers." },
+  { mot: "Dette", definition: "Somme qu'une personne ou une entreprise doit payer à un tiers." },
+  { mot: "Facture", definition: "Document qui indique une vente, les produits ou services vendus et leur prix." },
+  { mot: "Ohm (Ω)", definition: "Unité de la résistance électrique." },
+  { mot: "Passif", definition: "Ensemble des dettes et des capitaux propres d'une entreprise (ses ressources)." },
+  { mot: "Résistance électrique", definition: "Grandeur qui s'oppose au passage du courant dans un circuit." },
+  { mot: "Tension électrique", definition: "Différence de potentiel entre deux points d'un circuit, mesurée en volts." },
+  { mot: "Volt (V)", definition: "Unité de la tension électrique." },
+];
+
+// Crée une liste de matières sans chapitres pour l'instant
+const matieres = (noms) => noms.map((nom) => ({ nom, chapitres: [] }));
 
 const COMMUN_COMMERCE = ["Français", "Anglais", "Mathématiques", "Histoire", "Géographie", "Éducation civique et morale"];
 const COMMUN_ELEC = ["Français", "Anglais", "Mathématiques", "Physique", "Éducation civique et morale"];
@@ -24,13 +41,18 @@ const PROGRAMME = {
       ...matieres(COMMUN_COMMERCE),
       {
         nom: "Comptabilité",
-        lecons: [
+        chapitres: [
           {
-            titre: "Qu'est-ce que la comptabilité ?",
-            image: "comptabilite-1-1.jpg",
-            texte: [
-              "La comptabilité enregistre toutes les opérations d'une entreprise : achats, ventes, salaires et dépenses.",
-              "Elle permet de savoir si l'entreprise gagne ou perd de l'argent, et de le prouver avec des documents.",
+            titre: "Chapitre 1 : Généralités sur la comptabilité",
+            lecons: [
+              {
+                titre: "Qu'est-ce que la comptabilité ?",
+                image: "comptabilite-1-1.jpg",
+                texte: [
+                  "La comptabilité enregistre toutes les opérations d'une entreprise : achats, ventes, salaires et dépenses.",
+                  "Elle permet de savoir si l'entreprise gagne ou perd de l'argent, et de le prouver avec des documents.",
+                ],
+              },
             ],
           },
         ],
@@ -45,16 +67,21 @@ const PROGRAMME = {
   "Électricité générale": {
     "1ère": [
       ...matieres(COMMUN_ELEC),
-      { nom: "Dessin technique", lecons: [] },
+      { nom: "Dessin technique", chapitres: [] },
       {
         nom: "Technologie de l'électricité",
-        lecons: [
+        chapitres: [
           {
-            titre: "Le courant électrique",
-            image: "elec-1-1.jpg",
-            texte: [
-              "Le courant électrique est un déplacement de charges électriques dans un conducteur, comme les électrons dans un fil de cuivre.",
-              "Il se mesure en ampères (A). Une lampe, un ventilateur ou un téléphone en charge utilisent tous du courant.",
+            titre: "Chapitre 1 : Notions de base",
+            lecons: [
+              {
+                titre: "Le courant électrique",
+                image: "elec-1-1.jpg",
+                texte: [
+                  "Le courant électrique est un déplacement de charges électriques dans un conducteur, comme les électrons dans un fil de cuivre.",
+                  "Il se mesure en ampères (A). Une lampe, un ventilateur ou un téléphone en charge utilisent tous du courant.",
+                ],
+              },
             ],
           },
         ],
