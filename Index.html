@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <title>Madi School</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F4FB; --card: #FFFFFF; --text: #111827; --muted: #6B7280;
+      --line: #E5E7EB; --primary: #10B981; --accent: #1D4ED8;
+      --accent-soft: #E6EDFF; --danger: #DC2626; --shadow: 0 6px 20px rgba(17,24,39,.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+    }
+    .ecran {
+      display: none; max-width: 430px; margin: 0 auto; min-height: 100vh;
+      padding: calc(env(safe-area-inset-top, 0px) + 28px) 20px 130px;
+    }
+    .ecran.actif { display: block; }
+
+    .entete { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .logo {
+      width: 56px; height: 56px; border-radius: 16px; background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-size: 30px; font-weight: 800;
+    }
+    .entete h1 { font-size: 24px; font-weight: 800; }
+    .entete p { font-size: 15px; color: var(--muted); }
+    .trait {
+      height: 4px; border-radius: 4px; margin-bottom: 26px;
+      background: linear-gradient(90deg, #1D4ED8 0 33.3%, #FACC15 33.3% 66.6%, #DC2626 66.6% 100%);
+    }
+
+    .titre { font-size: 30px; font-weight: 800; letter-spacing: -.4px; margin-bottom: 18px; }
+    .sous-titre { font-size: 16px; color: var(--muted); margin-top: 4px; margin-bottom: 22px; }
+
+    .champ {
+      background: var(--card); border-radius: 16px; box-shadow: var(--shadow);
+      padding: 14px 18px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .champ label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .champ input, .champ select {
+      border: none; outline: none; background: transparent; font: inherit;
+      font-size: 17px; font-weight: 500; color: var(--text); padding: 4px 0; width: 100%;
+    }
+
+    .btn {
+      width: 100%; height: 56px; border: none; border-radius: 18px;
+      font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; margin-top: 8px;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-vert { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(16,185,129,.25); }
+    .btn-rouge { background: var(--card); color: var(--danger); box-shadow: var(--shadow); margin-top: 16px; }
+    .lien {
+      display: block; width: 100%; margin-top: 18px; background: none; border: none;
+      font: inherit; font-size: 16px; font-weight: 600; color: var(--accent); cursor: pointer;
+    }
+    .erreur { color: var(--danger); font-size: 15px; text-align: center; min-height: 22px; margin-top: 10px; }
+
+    .carte {
+      background: var(--card); border-radius: 24px; box-shadow: var(--shadow);
+      padding: 20px; font-size: 16px; color: var(--muted); line-height: 1.5;
+    }
+    .carte-profil {
+      background: var(--card); border-radius: 24px; box-shadow: var(--shadow);
+      padding: 18px; display: flex; align-items: center; gap: 16px; margin-bottom: 26px;
+    }
+    .avatar {
+      width: 80px; height: 80px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; font-size: 28px; font-weight: 800;
+    }
+    .nom-complet { font-size: 22px; font-weight: 800; }
+    .badge {
+      display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 600;
+    }
+
+    .infos { background: var(--card); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; }
+    .ligne {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 18px 20px; border-bottom: 1px solid var(--line); font-size: 17px;
+    }
+    .ligne:last-child { border-bottom: none; }
+    .ligne span:first-child { color: var(--muted); }
+    .ligne span:last-child { font-weight: 500; text-align: right; word-break: break-all; }
+
+    .nav {
+      display: none; position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 430px; background: var(--card); border-top: 1px solid var(--line);
+      justify-content: space-around; padding: 10px 0 calc(env(safe-area-inset-bottom, 0px) + 12px);
+    }
+    .nav.visible { display: flex; }
+    .nav button {
+      background: none; border: none; font: inherit; font-size: 14px; font-weight: 500;
+      color: var(--muted); display: flex; flex-direction: column; align-items: center;
+      gap: 4px; cursor: pointer; width: 33%;
+    }
+    .nav button svg { width: 26px; height: 26px; }
+    .nav button.actif { color: var(--accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- Connexion (première page) -->
+  <section class="ecran actif" id="ecranConnexion">
+    <div class="entete">
+      <div class="logo">M</div>
+      <div><h1>Madi School</h1><p>Ton accompagnement scolaire</p></div>
+    </div>
+    <div class="trait"></div>
+    <h2 class="titre">Connexion</h2>
+    <form id="formConnexion">
+      <div class="champ"><label for="connexionEmail">Email</label><input id="connexionEmail" type="email" required /></div>
+      <div class="champ"><label for="connexionMdp">Mot de passe</label><input id="connexionMdp" type="password" required /></div>
+      <button class="btn btn-vert" type="submit">Se connecter</button>
+    </form>
+    <p class="erreur" id="erreurConnexion"></p>
+    <button class="lien" data-aller="ecranInscription">Créer un compte</button>
+  </section>
+
+  <!-- Inscription -->
+  <section class="ecran" id="ecranInscription">
+    <div class="entete">
+      <div class="logo">M</div>
+      <div><h1>Madi School</h1><p>Crée ton compte élève</p></div>
+    </div>
+    <div class="trait"></div>
+    <h2 class="titre">Inscription</h2>
+    <form id="formInscription">
+      <div class="champ"><label for="insNom">Nom</label><input id="insNom" required /></div>
+      <div class="champ"><label for="insPostnom">Postnom</label><input id="insPostnom" required /></div>
+      <div class="champ"><label for="insClasse">Classe</label><select id="insClasse" required></select></div>
+      <div class="champ"><label for="insOption">Option</label><select id="insOption" required></select></div>
+      <div class="champ"><label for="insEmail">Gmail</label><input id="insEmail" type="email" required /></div>
+      <div class="champ"><label for="insMdp">Mot de passe (6 caractères minimum)</label><input id="insMdp" type="password" required minlength="6" /></div>
+      <button class="btn btn-vert" type="submit">Créer mon compte</button>
+    </form>
+    <p class="erreur" id="erreurInscription"></p>
+    <button class="lien" data-aller="ecranConnexion">J'ai déjà un compte</button>
+  </section>
+
+  <!-- Accueil (après connexion) -->
+  <section class="ecran" id="ecranAccueil">
+    <h1 class="titre">Bonjour, <span id="salutation"></span></h1>
+    <p class="sous-titre" id="sousTitre"></p>
+    <div class="carte">Ton tableau de bord et ta progression arriveront à la prochaine étape.</div>
+  </section>
+
+  <!-- Cours (vide pour l'instant) -->
+  <section class="ecran" id="ecranCours">
+    <h1 class="titre">Cours</h1>
+    <div class="carte">Les cours de ton option seront ajoutés à l'étape 3.</div>
+  </section>
+
+  <!-- Profil -->
+  <section class="ecran" id="ecranProfil">
+    <h1 class="titre">Profil</h1>
+    <p class="sous-titre">Compte élève</p>
+    <div class="carte-profil">
+      <div class="avatar" id="avatar"></div>
+      <div>
+        <div class="nom-complet" id="nomComplet"></div>
+        <span class="badge" id="badge"></span>
+      </div>
+    </div>
+    <div class="infos">
+      <div class="ligne"><span>Nom</span><span id="profilNom"></span></div>
+      <div class="ligne"><span>Postnom</span><span id="profilPostnom"></span></div>
+      <div class="ligne"><span>Classe</span><span id="profilClasse"></span></div>
+      <div class="ligne"><span>Option</span><span id="profilOption"></span></div>
+      <div class="ligne"><span>Email</span><span id="profilEmail"></span></div>
+    </div>
+    <button class="btn btn-rouge" id="btnDeconnexion">Se déconnecter</button>
+  </section>
+
+  <!-- Barre du bas -->
+  <nav class="nav" id="nav">
+    <button class="actif" data-onglet="ecranAccueil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+      Accueil
+    </button>
+    <button data-onglet="ecranCours">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+      Cours
+    </button>
+    <button data-onglet="ecranProfil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Profil
+    </button>
+  </nav>
+
+  <script>
+    const CLASSES = ["1ère", "2ème", "3ème", "4ème"];
+    const OPTIONS = ["Commercial et gestion", "Construction cycle long", "Électronique", "Scientifique"];
+    const CLE_COMPTES = "madi_comptes";
+    const CLE_SESSION = "madi_session";
+
+    const $ = (id) => document.getElementById(id);
+    const lireComptes = () => JSON.parse(localStorage.getItem(CLE_COMPTES) || "[]");
+    const sauverComptes = (comptes) => localStorage.setItem(CLE_COMPTES, JSON.stringify(comptes));
+
+    // Le mot de passe n'est jamais stocké en clair
+    async function hacher(texte) {
+      const octets = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte));
+      return Array.from(new Uint8Array(octets)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function afficherEcran(id) {
+      document.querySelectorAll(".ecran").forEach((e) => e.classList.toggle("actif", e.id === id));
+    }
+
+    function activerOnglet(id) {
+      document.querySelectorAll("[data-onglet]").forEach((b) => b.classList.toggle("actif", b.dataset.onglet === id));
+    }
+
+    CLASSES.forEach((c) => $("insClasse").add(new Option(c, c)));
+    OPTIONS.forEach((o) => $("insOption").add(new Option(o, o)));
+
+    function ouvrirApp() {
+      const compte = lireComptes().find((c) => c.email === localStorage.getItem(CLE_SESSION));
+      if (!compte) return seDeconnecter();
+
+      $("salutation").textContent = compte.nom;
+      $("sousTitre").textContent = compte.option + " · " + compte.classe;
+      $("avatar").textContent = (compte.nom[0] + compte.postnom[0]).toUpperCase();
+      $("nomComplet").textContent = compte.nom + " " + compte.postnom;
+      $("badge").textContent = compte.option + " · " + compte.classe;
+      $("profilNom").textContent = compte.nom;
+      $("profilPostnom").textContent = compte.postnom;
+      $("profilClasse").textContent = compte.classe;
+      $("profilOption").textContent = compte.option;
+      $("profilEmail").textContent = compte.email;
+
+      $("nav").classList.add("visible");
+      afficherEcran("ecranAccueil");
+      activerOnglet("ecranAccueil");
+    }
+
+    function seDeconnecter() {
+      localStorage.removeItem(CLE_SESSION);
+      $("nav").classList.remove("visible");
+      afficherEcran("ecranConnexion");
+    }
+
+    $("formInscription").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("insEmail").value.trim().toLowerCase();
+      const comptes = lireComptes();
+      if (comptes.some((c) => c.email === email)) {
+        $("erreurInscription").textContent = "Cette adresse existe déjà";
+        return;
+      }
+      comptes.push({
+        nom: $("insNom").value.trim(),
+        postnom: $("insPostnom").value.trim(),
+        classe: $("insClasse").value,
+        option: $("insOption").value,
+        email,
+        mdp: await hacher($("insMdp").value)
+      });
+      sauverComptes(comptes);
+      localStorage.setItem(CLE_SESSION, email);
+      ouvrirApp();
+    });
+
+    $("formConnexion").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("connexionEmail").value.trim().toLowerCase();
+      const mdp = await hacher($("connexionMdp").value);
+      const trouve = lireComptes().find((c) => c.email === email && c.mdp === mdp);
+      if (!trouve) {
+        $("erreurConnexion").textContent = "Email ou mot de passe incorrect";
+        return;
+      }
+      localStorage.setItem(CLE_SESSION, email);
+      ouvrirApp();
+    });
+
+    document.querySelectorAll("[data-aller]").forEach((b) =>
+      b.addEventListener("click", () => afficherEcran(b.dataset.aller))
+    );
+    document.querySelectorAll("[data-onglet]").forEach((b) =>
+      b.addEventListener("click", () => {
+        afficherEcran(b.dataset.onglet);
+        activerOnglet(b.dataset.onglet);
+      })
+    );
+    $("btnDeconnexion").addEventListener("click", seDeconnecter);
+
+    // Si l'élève était déjà connecté, on le remet directement dans l'app
+    if (localStorage.getItem(CLE_SESSION)) ouvrirApp();
+
+    // Permet à l'app de fonctionner hors ligne
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  </script>
+</body>
+</html>
