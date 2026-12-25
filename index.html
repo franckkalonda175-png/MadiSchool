@@ -101,6 +101,15 @@
     .fleche.lue { color: var(--primary); }
     .item.verrouille { opacity: .6; }
 
+    /* Image de livre à côté de chaque cours */
+    .couverture {
+      width: 52px; height: 68px; flex-shrink: 0; border-radius: 8px; overflow: hidden;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; box-shadow: 0 3px 10px rgba(0,0,0,.12);
+    }
+    .couverture img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .couverture svg { width: 26px; height: 26px; }
+
     .entree { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 18px; }
     .mot { font-size: 17px; font-weight: 800; }
     .definition { font-size: 15px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
@@ -429,22 +438,40 @@
   const estComplete = (b) => b.total > 0 && b.faites === b.total;
   const sousTitre = (b) => (b.total ? `${b.faites} / ${b.total} leçons lues` : "Leçons bientôt disponibles");
 
-  // ---------- Icônes et cartes ----------
+  // ---------- Icônes, images et cartes ----------
   const FLECHE = (lue) =>
     '<svg class="fleche' + (lue ? " lue" : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
   const ICONE_CADENAS =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  const ICONE_LIVRE =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
 
-  function carte({ titre, sous = "", pct = null, lue = false, onClick }) {
+  // Image du livre : livre-<nom en minuscules, sans accents, espaces en tirets>.jpg
+  function couvertureDe(nom) {
+    const slug = nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return "livre-" + slug + ".jpg";
+  }
+
+  function carte({ titre, sous = "", pct = null, lue = false, couverture = null, onClick }) {
     const b = document.createElement("button");
     b.className = "item";
     b.innerHTML =
+      (couverture ? '<div class="couverture"></div>' : "") +
       '<div class="texte"><div class="titre-item"></div><div class="sous"></div>' +
       (pct !== null ? '<div class="barre"><span></span></div>' : "") +
       "</div>" + FLECHE(lue);
     b.querySelector(".titre-item").textContent = titre;
     b.querySelector(".sous").textContent = sous;
     if (pct !== null) b.querySelector(".barre span").style.width = pct + "%";
+    if (couverture) {
+      const zone = b.querySelector(".couverture");
+      zone.innerHTML = ICONE_LIVRE;           // affiché tant que l'image n'existe pas
+      const img = new Image();
+      img.alt = "";
+      img.onload = () => { zone.innerHTML = ""; zone.appendChild(img); };
+      img.src = couverture;
+    }
     b.addEventListener("click", onClick);
     return b;
   }
@@ -525,6 +552,7 @@
       faites += b.faites;
       liste.appendChild(carte({
         titre: m.nom,
+        couverture: couvertureDe(m.nom),
         pct: pourcentage(b),
         lue: estComplete(b),
         onClick: () => {
@@ -574,6 +602,7 @@
       liste.appendChild(carte({
         titre: m.nom,
         sous: sousTitre(b),
+        couverture: couvertureDe(m.nom),
         pct: pourcentage(b),
         lue: estComplete(b),
         onClick: () => {
