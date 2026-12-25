@@ -1,8 +1,8 @@
 // ===== Programme de Madi School =====
 // Structure : matière → chapitres → leçons.
-// Pour ajouter une leçon, copie un bloc { titre, image, texte } dans la liste "lecons" du chapitre.
-// Les images se mettent à la racine du dépôt MadiSchool, avec le nom indiqué (ex. comptabilite-1-1.jpg).
-// Les matières et les titres de chapitres sont un premier jet : à vérifier avec le programme officiel.
+// Pour ajouter une leçon, copie un bloc { titre, image, texte } dans la liste "lecons" d'un chapitre.
+// Les images de leçons se mettent à la racine du dépôt MadiSchool, avec le nom indiqué.
+// Les images de livres se nomment automatiquement : livre-<nom-du-cours>.jpg (voir index.html).
 
 const CLASSES = ["1ère", "2ème", "3ème", "4ème"];
 
@@ -32,15 +32,13 @@ const DICTIONNAIRE = [
 // Crée une liste de matières sans chapitres pour l'instant
 const matieres = (noms) => noms.map((nom) => ({ nom, chapitres: [] }));
 
-const COMMUN_COMMERCE = ["Français", "Anglais", "Mathématiques", "Histoire", "Géographie", "Éducation civique et morale"];
-const COMMUN_ELEC = ["Français", "Anglais", "Mathématiques", "Physique", "Éducation civique et morale"];
+const SCIENCES = ["Mathématiques", "Physique", "Chimie", "SVT", "TIC"];
 
 const PROGRAMME = {
   "Commercial et gestion": {
     "1ère": [
-      ...matieres(COMMUN_COMMERCE),
       {
-        nom: "Comptabilité",
+        nom: "Comptabilité générale",
         chapitres: [
           {
             titre: "Chapitre 1 : Généralités sur la comptabilité",
@@ -57,22 +55,56 @@ const PROGRAMME = {
           },
         ],
       },
-      ...matieres(["Économie", "Informatique"]),
+      ...matieres([
+        "Documentation commerciale",
+        "Droit civil",
+        "Fiscalité",
+        "Mathématiques financières",
+        "Correspondance commerciale française",
+        "Correspondance commerciale anglaise",
+        "Informatique",
+      ]),
     ],
-    "2ème": matieres([...COMMUN_COMMERCE, "Comptabilité", "Économie", "Informatique", "Droit commercial"]),
-    "3ème": matieres([...COMMUN_COMMERCE, "Comptabilité", "Économie", "Droit commercial", "Calcul commercial"]),
-    "4ème": matieres([...COMMUN_COMMERCE, "Comptabilité", "Économie", "Droit commercial", "Calcul commercial"]),
+    "2ème": matieres([
+      "Comptabilité générale",
+      "Documentation commerciale",
+      "Droit civil",
+      "Fiscalité",
+      "Mathématiques financières",
+      "Correspondance commerciale",
+      "Informatique",
+    ]),
+    "3ème": matieres([
+      "Entrepreneuriat",
+      "Droit des affaires",
+      "Opérations de banque et de crédit",
+      "Économie politique",
+      "Comptabilité générale",
+      "Fiscalité",
+      "Mathématiques financières",
+      "Correspondance commerciale",
+    ]),
+    "4ème": matieres([
+      "Comptabilité analytique",
+      "Organisation des entreprises",
+      "Finances publiques",
+      "Économie et développement",
+      "Droit du travail",
+      "Déontologie professionnelle",
+      "Comptabilité générale",
+      "Fiscalité",
+      "Informatique",
+      "Correspondance commerciale",
+    ]),
   },
 
   "Électricité générale": {
     "1ère": [
-      ...matieres(COMMUN_ELEC),
-      { nom: "Dessin technique", chapitres: [] },
       {
-        nom: "Technologie de l'électricité",
+        nom: "Électricité générale",
         chapitres: [
           {
-            titre: "Chapitre 1 : Notions de base",
+            titre: "Chapitre 1 : Le courant continu",
             lecons: [
               {
                 titre: "Le courant électrique",
@@ -86,9 +118,95 @@ const PROGRAMME = {
           },
         ],
       },
+      ...matieres([
+        "Technologie électrique",
+        "Schémas électriques",
+        "Atelier électrique",
+        "Mécanique générale",
+        "Atelier mécanique et technologie",
+        "Dessin industriel",
+      ]),
     ],
-    "2ème": matieres([...COMMUN_ELEC, "Dessin technique", "Technologie de l'électricité", "Mesures électriques"]),
-    "3ème": matieres([...COMMUN_ELEC, "Électrotechnique", "Schéma électrique", "Mesures électriques"]),
-    "4ème": matieres([...COMMUN_ELEC, "Électrotechnique", "Machines électriques", "Installations électriques"]),
+    "2ème": matieres([
+      "Électricité générale",
+      "Technologie électrique",
+      "Schémas électriques",
+      "Installations et montage-maintenance (IMM)",
+      "Laboratoire électrique",
+      "Atelier électrique",
+      "Mécanismes",
+      "Dessin industriel",
+    ]),
+    "3ème": matieres([
+      "Électricité générale",
+      "Machines électriques",
+      "Électronique générale",
+      "Technologie électrique",
+      "Installations-maintenance (IMM)",
+      "Dessin électrique",
+      "Résistance des matériaux (RDM)",
+      "Laboratoire et atelier électrique",
+    ]),
+    "4ème": matieres([
+      "Machines électriques",
+      "Applications de l'électricité",
+      "Automatisme",
+      "Électronique industrielle",
+      "Mécanique appliquée",
+      "Dessin électrique (projet)",
+      "Laboratoire et atelier électrique",
+    ]),
+  },
+
+  "Scientifique": {
+    "1ère": matieres(SCIENCES),
+    "2ème": matieres(SCIENCES),
+    "3ème": matieres(SCIENCES),
+    "4ème": matieres(SCIENCES),
+  },
+
+  "Construction cycle long": {
+    "1ère": matieres([
+      "Connaissance des matériaux",
+      "Technologie de métier",
+      "Mécanique générale",
+      "Dessin technique",
+      "Travaux pratiques",
+    ]),
+    "2ème": matieres([
+      "Résistance des matériaux (RDM)",
+      "Graphostatique",
+      "Mécanique appliquée",
+      "Technologie de métier",
+      "Voies de communication",
+      "Topographie",
+      "Dessin de construction",
+      "Travaux pratiques",
+    ]),
+    "3ème": matieres([
+      "Béton armé",
+      "Procédés généraux de construction",
+      "Technologie des ponts et passerelles",
+      "Voies de communication",
+      "Assainissement",
+      "Résistance des matériaux (RDM)",
+      "Graphostatique",
+      "Outillage de chantier et électricité",
+      "Topographie",
+      "Dessin de génie civil",
+      "Travaux pratiques",
+    ]),
+    "4ème": matieres([
+      "Béton armé",
+      "Devis et métré",
+      "Organisation et gestion de chantier",
+      "Législation de la construction",
+      "Procédés de construction",
+      "Voies de communication",
+      "Résistance des matériaux (RDM)",
+      "Électricité",
+      "Dessin de génie civil (projet)",
+      "Travaux pratiques",
+    ]),
   },
 };
