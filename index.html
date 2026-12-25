@@ -15,6 +15,13 @@
       --accent-soft: #E6EDFF; --danger: #DC2626; --gris: #9CA3AF;
       --shadow: 0 6px 20px rgba(17,24,39,.06);
     }
+    /* Mode sombre */
+    body.nuit {
+      --bg: #0F172A; --card: #1E293B; --text: #F1F5F9; --muted: #94A3B8;
+      --line: #334155; --accent-soft: #1E3A8A; --gris: #64748B;
+      --shadow: 0 6px 20px rgba(0,0,0,.35);
+      color-scheme: dark;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -39,7 +46,6 @@
 
     .titre { font-size: clamp(26px, 6vw, 34px); font-weight: 800; letter-spacing: -.4px; margin-bottom: 18px; }
     .sous-titre { font-size: 16px; color: var(--muted); margin-top: 4px; margin-bottom: 22px; }
-    .sous-section { font-size: 19px; font-weight: 700; margin: 26px 2px 12px; }
 
     .champ {
       background: var(--card); border-radius: 16px; box-shadow: var(--shadow);
@@ -59,12 +65,12 @@
     .btn:disabled { cursor: default; }
     .btn-vert { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(16,185,129,.25); }
     .btn-gris { background: var(--line); color: var(--muted); }
-    .btn-rouge { background: var(--card); color: var(--danger); box-shadow: var(--shadow); margin-top: 16px; }
+    .btn-rouge { background: var(--card); color: #DC2626; box-shadow: var(--shadow); margin-top: 16px; }
     .lien {
       display: block; width: 100%; margin-top: 18px; background: none; border: none;
       font: inherit; font-size: 16px; font-weight: 600; color: var(--accent); cursor: pointer;
     }
-    .erreur { color: var(--danger); font-size: 15px; text-align: center; min-height: 22px; margin-top: 10px; }
+    .erreur { color: #DC2626; font-size: 15px; text-align: center; min-height: 22px; margin-top: 10px; }
 
     .bouton-retour {
       background: none; border: none; font: inherit; font-size: 16px; font-weight: 600;
@@ -78,8 +84,9 @@
     .ligne-haut { display: flex; justify-content: space-between; font-size: 16px; margin-bottom: 10px; }
     .barre { height: 8px; background: var(--line); border-radius: 8px; margin-top: 10px; overflow: hidden; }
     .barre span { display: block; height: 100%; background: var(--primary); border-radius: 8px; }
+    .sous-section { font-size: 19px; font-weight: 700; margin: 26px 2px 12px; }
 
-    /* Listes de cartes : une colonne sur téléphone, plusieurs sur tablette */
+    /* Listes : une colonne sur téléphone, plusieurs sur tablette */
     .liste { display: flex; flex-direction: column; gap: 12px; }
     .item {
       background: var(--card); border: none; border-radius: 18px; box-shadow: var(--shadow);
@@ -89,9 +96,19 @@
     .item .texte { flex: 1; min-width: 0; }
     .titre-item { font-size: 17px; font-weight: 700; }
     .sous { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .sous:empty { display: none; }
     .fleche { width: 26px; height: 26px; flex-shrink: 0; color: var(--gris); }
     .fleche.lue { color: var(--primary); }
     .item.verrouille { opacity: .6; }
+
+    .entree { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 18px; }
+    .mot { font-size: 17px; font-weight: 800; }
+    .definition { font-size: 15px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+    .recherche {
+      width: 100%; border: none; outline: none; background: var(--card); color: var(--text);
+      font: inherit; font-size: 17px; padding: 14px 18px; border-radius: 16px;
+      box-shadow: var(--shadow); margin-bottom: 16px;
+    }
 
     /* Classes */
     .chips { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 14px; }
@@ -126,7 +143,7 @@
     .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .modif {
       position: absolute; right: -4px; bottom: -4px; width: 30px; height: 30px;
-      border-radius: 50%; background: var(--accent); color: #fff; border: 2px solid #fff;
+      border-radius: 50%; background: var(--accent); color: #fff; border: 2px solid var(--card);
       display: grid; place-items: center; font-size: 18px; font-weight: 800; cursor: pointer;
     }
     .cache { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
@@ -135,14 +152,35 @@
       display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 600;
     }
-    .infos { background: var(--card); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; }
+
+    /* Listes d'informations et réglages */
+    .infos { background: var(--card); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 18px; }
     .ligne {
-      display: flex; justify-content: space-between; gap: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
       padding: 18px 20px; border-bottom: 1px solid var(--line); font-size: 17px;
     }
     .ligne:last-child { border-bottom: none; }
-    .ligne span:first-child { color: var(--muted); }
-    .ligne span:last-child { font-weight: 500; text-align: right; word-break: break-all; }
+    .ligne > span:first-child { color: var(--muted); }
+    .ligne > span:last-child { font-weight: 500; text-align: right; word-break: break-all; }
+
+    .switch { position: relative; width: 52px; height: 30px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .curseur {
+      position: absolute; inset: 0; background: var(--line); border-radius: 30px; transition: .2s;
+    }
+    .curseur::before {
+      content: ""; position: absolute; width: 24px; height: 24px; left: 3px; top: 3px;
+      background: #fff; border-radius: 50%; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2);
+    }
+    .switch input:checked + .curseur { background: var(--primary); }
+    .switch input:checked + .curseur::before { transform: translateX(22px); }
+
+    .segments { display: flex; background: var(--line); border-radius: 12px; padding: 3px; gap: 3px; }
+    .segments button {
+      border: none; background: transparent; font: inherit; font-size: 14px; font-weight: 600;
+      color: var(--muted); padding: 7px 10px; border-radius: 9px; cursor: pointer;
+    }
+    .segments button.actif { background: var(--card); color: var(--accent); box-shadow: var(--shadow); }
 
     /* Barre du bas */
     .nav {
@@ -152,11 +190,11 @@
     }
     .nav.visible { display: flex; }
     .nav button {
-      background: none; border: none; font: inherit; font-size: 14px; font-weight: 500;
+      width: 20%; background: none; border: none; font: inherit; font-size: 11px; font-weight: 500;
       color: var(--muted); display: flex; flex-direction: column; align-items: center;
-      gap: 4px; cursor: pointer; width: 33%;
+      gap: 4px; cursor: pointer; white-space: nowrap;
     }
-    .nav button svg { width: 26px; height: 26px; }
+    .nav button svg { width: 24px; height: 24px; }
     .nav button.actif { color: var(--accent); font-weight: 700; }
 
     /* Adaptation aux tablettes et ordinateurs */
@@ -173,7 +211,7 @@
   </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="app">
 
   <!-- Connexion (première page) -->
   <section class="ecran actif" id="ecranConnexion">
@@ -213,29 +251,35 @@
     <button class="lien" data-aller="ecranConnexion">J'ai déjà un compte</button>
   </section>
 
-  <!-- Accueil : tableau de bord -->
+  <!-- Accueil : progression uniquement -->
   <section class="ecran" id="ecranAccueil">
-    <h1 class="titre">Bonjour, <span id="salutation"></span></h1>
-    <p class="sous-titre" id="sousTitre"></p>
+    <h1 class="titre">Progression</h1>
     <div class="bloc">
       <div class="ligne-haut"><span>Progression globale</span><strong id="pourcentageGlobal">0 %</strong></div>
       <div class="barre"><span id="barreGlobale" style="width: 0%"></span></div>
     </div>
-    <h2 class="sous-section">Tes matières</h2>
-    <div class="liste" id="listeAccueil"></div>
+    <h2 class="sous-section">Par matière</h2>
+    <div class="liste" id="listeProgression"></div>
   </section>
 
-  <!-- Cours : choix de la classe puis des matières -->
+  <!-- Cours : classes puis matières -->
   <section class="ecran" id="ecranCours">
     <h1 class="titre">Cours</h1>
     <div class="chips" id="chipsClasses"></div>
     <div class="liste" id="listeMatieres"></div>
   </section>
 
-  <!-- Leçons d'une matière -->
+  <!-- Chapitres d'une matière -->
   <section class="ecran" id="ecranMatiere">
     <button class="bouton-retour" data-retour>← Retour</button>
     <h1 class="titre" id="titreMatiere"></h1>
+    <div class="liste" id="listeChapitres"></div>
+  </section>
+
+  <!-- Leçons d'un chapitre -->
+  <section class="ecran" id="ecranChapitre">
+    <button class="bouton-retour" data-retour>← Retour</button>
+    <h1 class="titre" id="titreChapitre"></h1>
     <div class="liste" id="listeLecons"></div>
   </section>
 
@@ -246,6 +290,13 @@
     <img class="lecon-image" id="imageLecon" alt="" />
     <div class="bloc lecon-texte" id="texteLecon"></div>
     <button class="btn btn-vert" id="btnLue">Marquer comme lue</button>
+  </section>
+
+  <!-- Dictionnaire scolaire -->
+  <section class="ecran" id="ecranDictionnaire">
+    <h1 class="titre">Dictionnaire</h1>
+    <input class="recherche" id="rechercheDico" type="search" placeholder="Cherche un mot..." />
+    <div class="liste" id="listeDico"></div>
   </section>
 
   <!-- Profil -->
@@ -273,6 +324,29 @@
     <button class="btn btn-rouge" id="btnDeconnexion">Se déconnecter</button>
   </section>
 
+  <!-- Paramètres -->
+  <section class="ecran" id="ecranParametres">
+    <h1 class="titre">Paramètres</h1>
+    <div class="infos">
+      <div class="ligne">
+        <span>Mode sombre</span>
+        <label class="switch">
+          <input type="checkbox" id="modeSombre" />
+          <div class="curseur"></div>
+        </label>
+      </div>
+      <div class="ligne">
+        <span>Taille de l'affichage</span>
+        <div class="segments">
+          <button data-taille="petite">Petite</button>
+          <button data-taille="normale">Normale</button>
+          <button data-taille="grande">Grande</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-rouge" id="btnQuitter">Se déconnecter</button>
+  </section>
+
 </div>
 
 <!-- Barre du bas -->
@@ -285,9 +359,17 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
     Cours
   </button>
+  <button data-onglet="ecranDictionnaire">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    Dictionnaire
+  </button>
   <button data-onglet="ecranProfil">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
     Profil
+  </button>
+  <button data-onglet="ecranParametres">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+    Paramètres
   </button>
 </nav>
 
@@ -296,11 +378,15 @@
   const $ = (id) => document.getElementById(id);
   const CLE_COMPTES = "madi_comptes";
   const CLE_SESSION = "madi_session";
+  const CLE_REGLAGES = "madi_reglages";
+  const ZOOM = { petite: 0.9, normale: 1, grande: 1.15 };
 
   let historique = [];
   let classeAffichee = null;
   let matiereCourante = null;   // { classe, matiere }
-  let leconCourante = null;     // { classe, matiere, index }
+  let chapitreCourant = null;   // { classe, matiere, c }
+  let leconCourante = null;     // { classe, matiere, c, l }
+  let reglages = JSON.parse(localStorage.getItem(CLE_REGLAGES) || '{"sombre":false,"taille":"normale"}');
 
   // ---------- Données ----------
   const lireComptes = () => JSON.parse(localStorage.getItem(CLE_COMPTES) || "[]");
@@ -308,7 +394,7 @@
   const compteCourant = () => lireComptes().find((c) => c.email === localStorage.getItem(CLE_SESSION));
 
   const lues = (compte) => JSON.parse(localStorage.getItem("madi_lues_" + compte.email) || "[]");
-  const idLecon = (option, classe, matiere, i) => [option, classe, matiere.nom, i].join("|");
+  const idLecon = (option, classe, matiere, c, l) => [option, classe, matiere.nom, c, l].join("|");
 
   function marquerLue(compte, id) {
     const liste = lues(compte);
@@ -322,14 +408,26 @@
 
   const estVerrouillee = (classe, compte) => CLASSES.indexOf(classe) > CLASSES.indexOf(compte.classe);
 
-  function bilanMatiere(compte, classe, matiere) {
+  function bilanChapitre(compte, classe, matiere, c) {
     const idsLues = lues(compte);
-    const faites = matiere.lecons.filter((_, i) => idsLues.includes(idLecon(compte.option, classe, matiere, i))).length;
-    return { total: matiere.lecons.length, faites };
+    const lecons = matiere.chapitres[c].lecons;
+    const faites = lecons.filter((_, l) => idsLues.includes(idLecon(compte.option, classe, matiere, c, l))).length;
+    return { total: lecons.length, faites };
   }
+
+  function bilanMatiere(compte, classe, matiere) {
+    let total = 0, faites = 0;
+    matiere.chapitres.forEach((_, c) => {
+      const b = bilanChapitre(compte, classe, matiere, c);
+      total += b.total;
+      faites += b.faites;
+    });
+    return { total, faites };
+  }
+
   const pourcentage = (b) => (b.total ? Math.round((b.faites / b.total) * 100) : 0);
   const estComplete = (b) => b.total > 0 && b.faites === b.total;
-  const sousTitreMatiere = (b) => (b.total ? `${b.faites} / ${b.total} leçons lues` : "Leçons bientôt disponibles");
+  const sousTitre = (b) => (b.total ? `${b.faites} / ${b.total} leçons lues` : "Leçons bientôt disponibles");
 
   // ---------- Icônes et cartes ----------
   const FLECHE = (lue) =>
@@ -363,13 +461,28 @@
     }
   }
 
+  // ---------- Réglages : mode sombre et taille ----------
+  function appliquerReglages() {
+    document.body.classList.toggle("nuit", reglages.sombre);
+    $("app").style.zoom = ZOOM[reglages.taille];
+    $("nav").style.zoom = ZOOM[reglages.taille];
+    $("modeSombre").checked = reglages.sombre;
+    document.querySelectorAll("[data-taille]").forEach((b) =>
+      b.classList.toggle("actif", b.dataset.taille === reglages.taille)
+    );
+    localStorage.setItem(CLE_REGLAGES, JSON.stringify(reglages));
+  }
+
   // ---------- Navigation ----------
   const RENDUS = {
     ecranAccueil: () => rendreAccueil(),
     ecranCours: () => rendreCours(),
     ecranMatiere: () => rendreMatiere(),
+    ecranChapitre: () => rendreChapitre(),
     ecranLecon: () => rendreLecon(),
+    ecranDictionnaire: () => rendreDictionnaire(),
     ecranProfil: () => rendreProfil(),
+    ecranParametres: () => appliquerReglages(),
   };
 
   function afficherEcran(id) {
@@ -398,10 +511,7 @@
   // ---------- Pages ----------
   function rendreAccueil() {
     const compte = compteCourant();
-    $("salutation").textContent = compte.nom;
-    $("sousTitre").textContent = compte.option + " · " + compte.classe;
-
-    const liste = $("listeAccueil");
+    const liste = $("listeProgression");
     liste.innerHTML = "";
     const matieres = matieresDe(compte.option, compte.classe);
     if (!matieres) {
@@ -415,7 +525,6 @@
       faites += b.faites;
       liste.appendChild(carte({
         titre: m.nom,
-        sous: sousTitreMatiere(b),
         pct: pourcentage(b),
         lue: estComplete(b),
         onClick: () => {
@@ -464,7 +573,7 @@
       const b = bilanMatiere(compte, classeAffichee, m);
       liste.appendChild(carte({
         titre: m.nom,
-        sous: sousTitreMatiere(b),
+        sous: sousTitre(b),
         pct: pourcentage(b),
         lue: estComplete(b),
         onClick: () => {
@@ -480,21 +589,48 @@
     const { classe, matiere } = matiereCourante;
     $("titreMatiere").textContent = matiere.nom;
 
+    const liste = $("listeChapitres");
+    liste.innerHTML = "";
+    if (!matiere.chapitres.length) {
+      liste.innerHTML = '<div class="bloc">Les chapitres de cette matière arrivent bientôt.</div>';
+      return;
+    }
+    matiere.chapitres.forEach((ch, c) => {
+      const b = bilanChapitre(compte, classe, matiere, c);
+      liste.appendChild(carte({
+        titre: ch.titre,
+        sous: sousTitre(b),
+        pct: pourcentage(b),
+        lue: estComplete(b),
+        onClick: () => {
+          chapitreCourant = { classe, matiere, c };
+          aller("ecranChapitre");
+        },
+      }));
+    });
+  }
+
+  function rendreChapitre() {
+    const compte = compteCourant();
+    const { classe, matiere, c } = chapitreCourant;
+    const chapitre = matiere.chapitres[c];
+    $("titreChapitre").textContent = chapitre.titre;
+
     const liste = $("listeLecons");
     liste.innerHTML = "";
-    if (!matiere.lecons.length) {
-      liste.innerHTML = '<div class="bloc">Les leçons de cette matière arrivent bientôt.</div>';
+    if (!chapitre.lecons.length) {
+      liste.innerHTML = '<div class="bloc">Les leçons de ce chapitre arrivent bientôt.</div>';
       return;
     }
     const idsLues = lues(compte);
-    matiere.lecons.forEach((lecon, i) => {
-      const lue = idsLues.includes(idLecon(compte.option, classe, matiere, i));
+    chapitre.lecons.forEach((lecon, l) => {
+      const lue = idsLues.includes(idLecon(compte.option, classe, matiere, c, l));
       liste.appendChild(carte({
-        titre: `${i + 1}. ${lecon.titre}`,
+        titre: `${l + 1}. ${lecon.titre}`,
         sous: lue ? "Lue" : "Pas encore lue",
         lue,
         onClick: () => {
-          leconCourante = { classe, matiere, index: i };
+          leconCourante = { classe, matiere, c, l };
           aller("ecranLecon");
         },
       }));
@@ -503,17 +639,19 @@
 
   function rendreLecon() {
     const compte = compteCourant();
-    const { classe, matiere, index } = leconCourante;
-    const lecon = matiere.lecons[index];
+    const { classe, matiere, c, l } = leconCourante;
+    const lecon = matiere.chapitres[c].lecons[l];
     $("titreLecon").textContent = lecon.titre;
 
+    // L'image n'apparaît que si elle existe (sinon elle reste cachée)
     const img = $("imageLecon");
     if (lecon.image) {
+      img.style.display = "block";
       img.src = lecon.image;
     } else {
+      img.style.display = "none";
       img.removeAttribute("src");
     }
-    img.style.display = "none"; // s'affiche seulement si l'image se charge
 
     const texte = $("texteLecon");
     texte.innerHTML = "";
@@ -523,11 +661,32 @@
       texte.appendChild(p);
     });
 
-    const lue = lues(compte).includes(idLecon(compte.option, classe, matiere, index));
+    const lue = lues(compte).includes(idLecon(compte.option, classe, matiere, c, l));
     const btn = $("btnLue");
     btn.textContent = lue ? "Lue ✓" : "Marquer comme lue";
     btn.className = "btn " + (lue ? "btn-gris" : "btn-vert");
     btn.disabled = lue;
+  }
+
+  function rendreDictionnaire() {
+    const recherche = $("rechercheDico").value.trim().toLowerCase();
+    const liste = $("listeDico");
+    liste.innerHTML = "";
+    const resultats = DICTIONNAIRE
+      .filter((e) => !recherche || e.mot.toLowerCase().includes(recherche) || e.definition.toLowerCase().includes(recherche))
+      .sort((a, b) => a.mot.localeCompare(b.mot, "fr"));
+    if (!resultats.length) {
+      liste.innerHTML = '<div class="bloc">Aucun mot trouvé.</div>';
+      return;
+    }
+    resultats.forEach((e) => {
+      const div = document.createElement("div");
+      div.className = "entree";
+      div.innerHTML = '<div class="mot"></div><div class="definition"></div>';
+      div.querySelector(".mot").textContent = e.mot;
+      div.querySelector(".definition").textContent = e.definition;
+      liste.appendChild(div);
+    });
   }
 
   function rendreProfil() {
@@ -646,16 +805,29 @@
   document.querySelectorAll("[data-onglet]").forEach((b) =>
     b.addEventListener("click", () => allerOnglet(b.dataset.onglet))
   );
+  document.querySelectorAll("[data-taille]").forEach((b) =>
+    b.addEventListener("click", () => {
+      reglages.taille = b.dataset.taille;
+      appliquerReglages();
+    })
+  );
+  $("modeSombre").addEventListener("change", (e) => {
+    reglages.sombre = e.target.checked;
+    appliquerReglages();
+  });
   $("btnLue").addEventListener("click", () => {
     const compte = compteCourant();
-    const { classe, matiere, index } = leconCourante;
-    marquerLue(compte, idLecon(compte.option, classe, matiere, index));
+    const { classe, matiere, c, l } = leconCourante;
+    marquerLue(compte, idLecon(compte.option, classe, matiere, c, l));
     rendreLecon();
   });
+  $("imageLecon").addEventListener("error", () => { $("imageLecon").style.display = "none"; });
+  $("rechercheDico").addEventListener("input", rendreDictionnaire);
   $("btnDeconnexion").addEventListener("click", seDeconnecter);
-  $("imageLecon").addEventListener("load", () => { $("imageLecon").style.display = "block"; });
+  $("btnQuitter").addEventListener("click", seDeconnecter);
 
   // ---------- Démarrage ----------
+  appliquerReglages();
   if (localStorage.getItem(CLE_SESSION) && compteCourant()) ouvrirApp();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
