@@ -30,3 +30,445 @@ h2{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;le
 .btn{width:100%;padding:15px;margin-top:10px;border-radius:12px;font-weight:600;background:var(--accent);color:#fff}
 body.nuit .btn{color:#0B1020}
 .btn.secondaire,body.nuit .btn.secondaire{background:var(--card);border:1px solid var(--line);color:var(--danger)}
+.btn:disabled{background:var(--line);color:var(--muted)}
+.lien{display:block;width:100%;margin-top:18px;color:var(--accent);font-weight:600}
+.erreur{color:var(--danger);text-align:center;margin-top:10px;font-size:14px}
+.retour{color:var(--accent);font-weight:600;margin-bottom:18px}
+.groupe{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rang{display:flex;align-items:center;gap:14px;width:100%;padding:16px;text-align:left;border-bottom:1px solid var(--line)}
+.rang:last-child{border-bottom:none}
+.rang .corps{flex:1;min-width:0}
+.rang .nom{font-weight:600;line-height:1.35}
+.meta{font-size:13px;color:var(--muted);margin-top:3px}
+.meta:empty{display:none}
+.num{width:28px;height:28px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:600;flex-shrink:0}
+.fleche{width:20px;height:20px;flex-shrink:0;color:var(--muted);opacity:.6}
+.fleche.lue{color:var(--ok);opacity:1}
+.jauge{height:6px;background:var(--line);border-radius:6px;margin-top:10px;overflow:hidden}
+.jauge span{display:block;height:100%;background:var(--ok)}
+.bloc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--muted);line-height:1.6}
+.puces{display:flex;gap:8px;overflow-x:auto}
+.puce{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;white-space:nowrap}
+.puce.actif{background:var(--text);color:var(--bg);border-color:var(--text)}
+.contenu{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.75}
+.contenu p{margin-bottom:16px}
+#imageLecon{width:100%;border-radius:14px;margin-bottom:20px}
+.avatar{position:relative;width:84px;height:84px;margin-bottom:20px}
+.avatar .photo{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--line);display:grid;place-items:center;font-size:28px;font-weight:600}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar label{position:absolute;right:-4px;bottom:-4px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;cursor:pointer}
+.info{display:flex;justify-content:space-between;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line)}
+.info:last-child{border:none}
+.info span:first-child{color:var(--muted)}
+.info span:last-child{font-weight:500;text-align:right;word-break:break-all}
+.nav{display:none;position:fixed;bottom:0;left:0;right:0;max-width:720px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 10px)}
+.connecte .nav{display:flex}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--muted)}
+.nav button.actif{color:var(--accent);font-weight:600}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.voile{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s}
+.tiroir{position:fixed;top:0;bottom:0;left:0;z-index:21;width:min(84%,320px);display:flex;flex-direction:column;background:var(--card);padding:calc(env(safe-area-inset-top,0px) + 20px) 16px 24px;transform:translateX(-100%);visibility:hidden;transition:.25s;overflow-y:auto}
+.menu-ouvert .voile{opacity:1;pointer-events:auto}
+.menu-ouvert .tiroir{transform:none;visibility:visible}
+.entree-menu{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;border-radius:10px;font-weight:600;background:var(--bg);margin-top:18px}
+.taille{display:flex;align-items:center;gap:12px;padding:0 4px}
+.taille input{flex:1;accent-color:var(--accent)}
+.segments{display:flex;gap:4px;padding:4px;background:var(--bg);border-radius:12px}
+.segments button{flex:1;padding:9px;border-radius:9px;font-weight:600;color:var(--muted)}
+.segments button.actif{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+@media(min-width:1000px){.app,.nav{max-width:860px}}
+#puces{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#puces::before{content:"Choisis ta classe";grid-column:1/-1;font-size:13px;font-weight:600;color:var(--muted)}
+#puces .puce{padding:12px 4px;text-align:center}
+@keyframes entree{from{opacity:0;transform:translateY(10px)}}
+.ecran.actif,.rang{animation:entree .3s ease-out}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <header class="barre-haut">
+    <button class="ico" id="btnMenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    Madi School
+  </header>
+
+  <section class="ecran actif" id="ecranConnexion">
+    <img src="icon-512.png" alt="" style="width:88px;height:88px;border-radius:20px;margin-bottom:16px"><h1>Madi School</h1><div class="drapeau"></div>
+    <form id="formConnexion">
+      <label class="champ">Email<input id="connexionEmail" type="email" required></label>
+      <label class="champ">Mot de passe<input id="connexionMdp" type="password" required></label>
+      <button class="btn">Se connecter</button>
+    </form>
+    <p class="erreur" id="erreurConnexion"></p>
+    <button class="lien" data-aller="ecranInscription">Créer un compte</button>
+  </section>
+
+  <section class="ecran" id="ecranInscription">
+    <h1>Créer un compte</h1><div class="drapeau"></div>
+    <form id="formInscription">
+      <label class="champ">Nom<input id="insNom" required></label>
+      <label class="champ">Postnom<input id="insPostnom" required></label>
+      <label class="champ">Classe<select id="insClasse"></select></label>
+      <label class="champ">Option<select id="insOption"></select></label>
+      <label class="champ">Gmail<input id="insEmail" type="email" required></label>
+      <label class="champ">Mot de passe (6 caractères minimum)<input id="insMdp" type="password" minlength="6" required></label>
+      <button class="btn">Créer mon compte</button>
+    </form>
+    <p class="erreur" id="erreurInscription"></p>
+    <button class="lien" data-aller="ecranConnexion">J'ai déjà un compte</button>
+  </section>
+
+  <section class="ecran" id="ecranAccueil">
+    <h1>Progression</h1>
+    <div id="listeProgression"></div>
+  </section>
+
+  <section class="ecran" id="ecranCours">
+    <h1>Cours</h1>
+    <div class="puces" id="puces"></div>
+    <div id="listeCours"></div>
+  </section>
+
+  <section class="ecran" id="ecranMatiere">
+    <button class="retour" data-retour>← Retour</button>
+    <h1 id="titreMatiere"></h1>
+    <div id="listeChapitres"></div>
+  </section>
+
+  <section class="ecran" id="ecranChapitre">
+    <button class="retour" data-retour>← Retour</button>
+    <p class="surtitre" id="numChapitre"></p>
+    <h1 id="titreChapitre"></h1>
+    <div id="listeLecons"></div>
+  </section>
+
+  <section class="ecran" id="ecranLecon">
+    <button class="retour" data-retour>← Retour</button>
+    <p class="surtitre" id="surtitreLecon"></p>
+    <h1 id="titreLecon"></h1>
+    <img id="imageLecon" alt="">
+    <div class="contenu" id="contenuLecon"></div>
+    <button class="btn" id="btnLue"></button>
+  </section>
+
+  <section class="ecran" id="ecranDictionnaire">
+    <button class="retour" data-retour>← Retour</button>
+    <h1>Dictionnaire</h1>
+    <p class="surtitre" id="optionDico"></p>
+    <input class="recherche" id="recherche" type="search" placeholder="Rechercher un mot">
+    <div id="listeDico" style="margin-top:16px"></div>
+  </section>
+
+  <section class="ecran" id="ecranProfil">
+    <h1>Profil</h1>
+    <div class="avatar">
+      <div class="photo" id="photo"></div>
+      <label for="photoInput" aria-label="Changer la photo">+</label>
+      <input type="file" id="photoInput" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0">
+    </div>
+    <div class="groupe" id="infos"></div>
+    <button class="btn secondaire" data-quitter>Se déconnecter</button>
+  </section>
+</div>
+
+<nav class="nav">
+  <button data-onglet="ecranAccueil"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Accueil</button>
+  <button data-onglet="ecranCours"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Cours</button>
+  <button data-onglet="ecranProfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profil</button>
+</nav>
+
+<div class="voile" id="voile"></div>
+<aside class="tiroir">
+  <strong style="font-size:18px">Madi School</strong>
+  <button class="entree-menu" id="btnDico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Dictionnaire</button>
+  <h2>Taille du texte</h2>
+  <div class="taille"><small>A</small><input type="range" id="taille" min="90" max="130" step="5"><span style="font-size:22px">A</span></div>
+  <h2>Thème</h2>
+  <div class="segments"><button data-theme-choix="clair">Clair</button><button data-theme-choix="sombre">Sombre</button></div>
+  <button class="btn secondaire" data-quitter style="margin-top:auto">Se déconnecter</button>
+  <small style="color:var(--muted);text-align:center;margin-top:10px">Version 5</small>
+</aside>
+
+<script src="cours.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const tous = (s) => document.querySelectorAll(s);
+const lire = (cle, defaut) => JSON.parse(localStorage.getItem(cle)) ?? defaut;
+const ecrire = (cle, v) => localStorage.setItem(cle, JSON.stringify(v));
+
+const comptes = () => lire("madi_comptes", []);
+const session = () => localStorage.getItem("madi_session");
+const moi = () => comptes().find((c) => c.email === session());
+const lues = () => lire("madi_lues_" + session(), []);
+
+let historique = [], classeVue = null, matiere = null, chapitre = 0, lecon = 0;
+const reglages = lire("madi_reglages", {});
+if (typeof reglages.taille !== "number") reglages.taille = 100;
+
+// ----- Cours et progression -----
+function coursDe(option, classe) {
+  const techniques = PROGRAMME[option]?.[classe] || [];
+  const noms = new Set(techniques.map((m) => m.nom));
+  return { techniques, generaux: GENERAUX.filter((m) => !noms.has(m.nom)) };
+}
+const idLecon = (c, l) => [moi().option, classeVue, matiere.nom, c, l].join("|");
+function bilan(classe, m, seulChapitre) {
+  const faites = lues();
+  let total = 0, lu = 0;
+  m.chapitres.forEach((ch, c) => {
+    if (seulChapitre !== undefined && c !== seulChapitre) return;
+    ch.lecons.forEach((_, l) => {
+      total++;
+      if (faites.includes([moi().option, classe, m.nom, c, l].join("|"))) lu++;
+    });
+  });
+  return { total, lu, pct: total ? Math.round((lu / total) * 100) : 0, fini: total > 0 && lu === total };
+}
+const resume = (b) => (b.total ? `${b.lu} / ${b.total} leçons lues` : "");
+
+// ----- Affichage -----
+function element(balise, classe, texte) {
+  const e = document.createElement(balise);
+  if (classe) e.className = classe;
+  if (texte !== undefined) e.textContent = texte;
+  return e;
+}
+function rang({ titre, meta = "", num, pct, lue, action }) {
+  const r = element("button", "rang");
+  if (num) r.append(element("span", "num", num));
+  const corps = element("div", "corps");
+  corps.append(element("div", "nom", titre), element("div", "meta", meta));
+  if (pct !== undefined) {
+    const jauge = element("div", "jauge"), barre = element("span");
+    barre.style.width = pct + "%";
+    jauge.append(barre);
+    corps.append(jauge);
+  }
+  r.append(corps);
+  r.insertAdjacentHTML("beforeend", `<svg class="fleche ${lue ? "lue" : ""}" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`);
+  r.onclick = action;
+  return r;
+}
+function groupe(lignes) {
+  const g = element("div", "groupe");
+  g.append(...lignes);
+  return g;
+}
+
+const rendus = {
+  // Seuls les cours déjà commencés apparaissent
+  ecranAccueil() {
+    const compte = moi(), commences = [];
+    CLASSES.slice(0, CLASSES.indexOf(compte.classe) + 1).forEach((classe) => {
+      const { techniques, generaux } = coursDe(compte.option, classe);
+      [...techniques, ...generaux].forEach((m) => {
+        const b = bilan(classe, m);
+        if (!b.lu) return;
+        commences.push(rang({ titre: m.nom, meta: `${classe} · ${b.pct} %`, pct: b.pct, lue: b.fini, action: () => { classeVue = classe; matiere = m; aller("ecranMatiere"); } }));
+      });
+    });
+    $("listeProgression").replaceChildren(commences.length
+      ? groupe(commences)
+      : element("div", "bloc", "Tes cours apparaîtront ici dès que tu auras lu une première leçon."));
+  },
+
+  ecranCours() {
+    const compte = moi();
+    classeVue = classeVue || compte.classe;
+    const verrou = (c) => CLASSES.indexOf(c) > CLASSES.indexOf(compte.classe);
+    $("puces").replaceChildren(...CLASSES.map((c) => {
+      const p = element("button", "puce" + (c === classeVue ? " actif" : ""), c + (verrou(c) ? " 🔒" : ""));
+      p.onclick = () => { classeVue = c; rendus.ecranCours(); };
+      return p;
+    }));
+    if (verrou(classeVue)) {
+      const bloc = element("div", "bloc", "Les cours de cette classe se débloquent quand tu y entres.");
+      bloc.style.marginTop = "20px";
+      $("listeCours").replaceChildren(bloc);
+      return;
+    }
+    const { techniques, generaux } = coursDe(compte.option, classeVue);
+    const section = (titre, liste) => liste.length ? [element("h2", "", titre), groupe(liste.map((m) => {
+      const b = bilan(classeVue, m);
+      return rang({ titre: m.nom, meta: resume(b), lue: b.fini, action: () => { matiere = m; aller("ecranMatiere"); } });
+    }))] : [];
+    $("listeCours").replaceChildren(...section("Cours techniques", techniques), ...section("Cours généraux", generaux));
+  },
+
+  ecranMatiere() {
+    $("titreMatiere").textContent = matiere.nom;
+    $("listeChapitres").replaceChildren(matiere.chapitres.length
+      ? groupe(matiere.chapitres.map((ch, c) => {
+          const b = bilan(classeVue, matiere, c);
+          return rang({ num: c + 1, titre: ch.titre, meta: resume(b), lue: b.fini, action: () => { chapitre = c; aller("ecranChapitre"); } });
+        }))
+      : element("div", "bloc", "Les chapitres seront bientôt disponibles."));
+  },
+
+  ecranChapitre() {
+    const ch = matiere.chapitres[chapitre];
+    $("numChapitre").textContent = "Chapitre " + (chapitre + 1);
+    $("titreChapitre").textContent = ch.titre;
+    $("listeLecons").replaceChildren(ch.lecons.length
+      ? groupe(ch.lecons.map((le, l) => rang({ num: l + 1, titre: le.titre, lue: lues().includes(idLecon(chapitre, l)), action: () => { lecon = l; aller("ecranLecon"); } })))
+      : element("div", "bloc", "Les leçons seront bientôt disponibles."));
+  },
+
+  ecranLecon() {
+    const ch = matiere.chapitres[chapitre], le = ch.lecons[lecon];
+    $("surtitreLecon").textContent = ch.titre;
+    $("titreLecon").textContent = le.titre;
+    const img = $("imageLecon");
+    img.style.display = le.image ? "block" : "none";
+    if (le.image) img.src = le.image;
+    $("contenuLecon").replaceChildren(...le.texte.map((t) => element("p", "", t)));
+    const lue = lues().includes(idLecon(chapitre, lecon));
+    $("btnLue").textContent = lue ? "Leçon lue ✓" : "Marquer comme lue";
+    $("btnLue").disabled = lue;
+  },
+
+  ecranDictionnaire() {
+    const option = moi().option, q = $("recherche").value.trim().toLowerCase();
+    $("optionDico").textContent = option;
+    const mots = (DICTIONNAIRE[option] || [])
+      .filter(([mot, def]) => (mot + " " + def).toLowerCase().includes(q))
+      .sort((a, b) => a[0].localeCompare(b[0], "fr"));
+    $("listeDico").replaceChildren(mots.length
+      ? groupe(mots.map(([mot, def]) => {
+          const r = element("div", "rang"), corps = element("div", "corps");
+          corps.append(element("div", "nom", mot), element("div", "meta", def));
+          r.append(corps);
+          return r;
+        }))
+      : element("div", "bloc", "Aucun mot trouvé."));
+  },
+
+  ecranProfil() {
+    const c = moi();
+    if (c.photo) {
+      const img = element("img");
+      img.src = c.photo;
+      img.alt = "Photo de profil";
+      $("photo").replaceChildren(img);
+    } else {
+      $("photo").textContent = (c.nom[0] + c.postnom[0]).toUpperCase();
+    }
+    $("infos").replaceChildren(...[["Nom", c.nom], ["Postnom", c.postnom], ["Classe", c.classe], ["Option", c.option], ["Email", c.email]].map(([k, v]) => {
+      const d = element("div", "info");
+      d.append(element("span", "", k), element("span", "", v));
+      return d;
+    }));
+  },
+};
+
+// ----- Navigation -----
+function afficher(id) {
+  rendus[id]?.();
+  tous(".ecran").forEach((e) => e.classList.toggle("actif", e.id === id));
+  window.scrollTo(0, 0);
+}
+function aller(id) {
+  const actuel = document.querySelector(".ecran.actif").id;
+  if (actuel !== id) historique.push(actuel);
+  afficher(id);
+}
+function onglet(id) {
+  historique = [];
+  classeVue = null;
+  tous("[data-onglet]").forEach((b) => b.classList.toggle("actif", b.dataset.onglet === id));
+  afficher(id);
+}
+const menu = (ouvert) => document.body.classList.toggle("menu-ouvert", ouvert);
+
+// ----- Réglages -----
+function appliquer() {
+  document.body.classList.toggle("nuit", !!reglages.sombre);
+  $("app").style.zoom = reglages.taille / 100;
+  $("taille").value = reglages.taille;
+  tous("[data-theme-choix]").forEach((b) => b.classList.toggle("actif", (b.dataset.themeChoix === "sombre") === !!reglages.sombre));
+  ecrire("madi_reglages", reglages);
+}
+
+// ----- Compte -----
+async function hacher(texte) {
+  const octets = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte));
+  return [...new Uint8Array(octets)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function entrer(email) {
+  localStorage.setItem("madi_session", email);
+  document.body.classList.add("connecte");
+  onglet("ecranAccueil");
+}
+function quitter() {
+  localStorage.removeItem("madi_session");
+  menu(false);
+  document.body.classList.remove("connecte");
+  historique = [];
+  afficher("ecranConnexion");
+}
+
+CLASSES.forEach((c) => $("insClasse").add(new Option(c, c)));
+OPTIONS.forEach((o) => $("insOption").add(new Option(o, o)));
+
+$("formInscription").onsubmit = async (e) => {
+  e.preventDefault();
+  const liste = comptes(), email = $("insEmail").value.trim().toLowerCase();
+  if (liste.some((c) => c.email === email)) {
+    $("erreurInscription").textContent = "Cette adresse existe déjà.";
+    return;
+  }
+  liste.push({ nom: $("insNom").value.trim(), postnom: $("insPostnom").value.trim(), classe: $("insClasse").value, option: $("insOption").value, email, mdp: await hacher($("insMdp").value) });
+  ecrire("madi_comptes", liste);
+  entrer(email);
+};
+
+$("formConnexion").onsubmit = async (e) => {
+  e.preventDefault();
+  const email = $("connexionEmail").value.trim().toLowerCase();
+  const mdp = await hacher($("connexionMdp").value);
+  if (comptes().some((c) => c.email === email && c.mdp === mdp)) entrer(email);
+  else $("erreurConnexion").textContent = "Email ou mot de passe incorrect.";
+};
+
+$("photoInput").onchange = (e) => {
+  const fichier = e.target.files[0];
+  if (!fichier) return;
+  const url = URL.createObjectURL(fichier), img = new Image();
+  img.onload = () => {
+    const toile = document.createElement("canvas"), cote = Math.min(img.width, img.height);
+    toile.width = toile.height = 240;
+    toile.getContext("2d").drawImage(img, (img.width - cote) / 2, (img.height - cote) / 2, cote, cote, 0, 0, 240, 240);
+    const liste = comptes();
+    liste.find((c) => c.email === session()).photo = toile.toDataURL("image/jpeg", 0.85);
+    ecrire("madi_comptes", liste);
+    URL.revokeObjectURL(url);
+    rendus.ecranProfil();
+  };
+  img.onerror = () => alert("Cette image n'a pas pu être chargée.");
+  img.src = url;
+};
+
+// ----- Boutons -----
+tous("[data-aller]").forEach((b) => (b.onclick = () => afficher(b.dataset.aller)));
+tous("[data-retour]").forEach((b) => (b.onclick = () => afficher(historique.pop() || "ecranAccueil")));
+tous("[data-onglet]").forEach((b) => (b.onclick = () => onglet(b.dataset.onglet)));
+tous("[data-quitter]").forEach((b) => (b.onclick = quitter));
+tous("[data-theme-choix]").forEach((b) => (b.onclick = () => { reglages.sombre = b.dataset.themeChoix === "sombre"; appliquer(); }));
+$("taille").oninput = (e) => { reglages.taille = Number(e.target.value); appliquer(); };
+$("btnMenu").onclick = () => menu(true);
+$("voile").onclick = () => menu(false);
+$("btnDico").onclick = () => { menu(false); aller("ecranDictionnaire"); };
+$("recherche").oninput = () => rendus.ecranDictionnaire();
+$("imageLecon").onerror = (e) => (e.target.style.display = "none");
+$("btnLue").onclick = () => {
+  ecrire("madi_lues_" + session(), [...new Set([...lues(), idLecon(chapitre, lecon)])]);
+  rendus.ecranLecon();
+};
+
+// ----- Démarrage -----
+appliquer();
+if (moi()) entrer(session());
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
