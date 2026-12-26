@@ -178,3 +178,55 @@ const DICTIONNAIRE = {
     ["Photosynthèse", "Fabrication de matière organique par les plantes grâce à la lumière."],
   ],
 };
+
+// ===== Comptabilité générale 1ère : cours complet =====
+PROGRAMME["Commercial et gestion"]["1ère"].find((m) => m.nom === "Comptabilité générale").chapitres = [
+["Notions d'entreprise", [
+["Définition et rôle", "L'entreprise est une organisation qui réunit des moyens humains, matériels et financiers pour produire et vendre des biens ou des services.|Rôle économique : créer de la richesse et satisfaire des besoins. Rôle social : employer, payer des salaires et des impôts."],
+["L'entreprise et son environnement", "L'entreprise vit avec des partenaires : clients, fournisseurs, travailleurs, banques, État et associés.|Son environnement est économique, juridique, social, technique et naturel. Elle doit s'y adapter."],
+["Classification des entreprises", "Selon l'activité : primaire (agriculture, mines), secondaire (transformation), tertiaire (commerce, services).|Selon la taille : micro, petite, moyenne et grande entreprise.|Selon la forme juridique : entreprise individuelle ou société (SNC, SCS, SARL, SA, SAS).|Selon le propriétaire : privée, publique ou mixte."],
+["Les fonctions internes", "Production, approvisionnement, commerciale, financière et administrative (prévoir, organiser, commander, coordonner, contrôler).|La fonction comptable enregistre les faits de toutes les autres."]]],
+["Notions de comptabilité", [
+["Définition et rôle", "La comptabilité enregistre, classe et résume en argent les opérations d'une entreprise.|Elle informe les dirigeants et les partenaires, calcule le résultat et sert de preuve."],
+["Types de comptabilité", "Comptabilité générale : toutes les opérations avec l'extérieur.|Comptabilité analytique : les coûts et le prix de revient.|Comptabilité publique : les finances de l'État. Comptabilité nationale : l'économie du pays.|Comptabilité budgétaire : les prévisions et les écarts."],
+["Objet de la comptabilité générale", "Donner une image fidèle du patrimoine, de la situation financière et du résultat de l'entreprise."],
+["OHADA et principes du système comptable", "L'OHADA harmonise le droit des affaires de 17 États africains, dont la RDC. Son système comptable est le SYSCOHADA révisé, appliqué depuis 2018.|Principes : prudence, permanence des méthodes, spécialisation des exercices, coût historique, continuité d'exploitation, transparence."],
+["Le travail du comptable", "Il rassemble et vérifie les pièces, les classe, les impute, les enregistre, contrôle les comptes et présente les états financiers.|Il doit être exact, ordonné, honnête et discret."]]],
+["Les pièces justificatives", [
+["Définition et sortes", "Une pièce justificative est un document qui prouve une opération.|Externes : facture d'achat, relevé bancaire. Internes : facture de vente, bon de caisse, fiche de paie.|Autres exemples : bon de commande, bon de livraison, reçu, chèque, facture d'avoir."],
+["Obligations légales", "Toute écriture doit s'appuyer sur une pièce datée et identifiable.|Les pièces et les livres se conservent pendant 10 ans."],
+["Traitement et pré-comptabilisation", "Vérifier la pièce (date, parties, montants, calculs), la trier, la numéroter et la classer par ordre chronologique.|Pré-comptabilisation : noter sur la pièce les comptes à débiter et à créditer avant l'enregistrement."]]],
+["Les flux économiques", [
+["Définition et types", "Un flux est un mouvement de biens, de services ou d'argent entre deux agents.|Flux réel : biens et services. Flux monétaire : argent, créances et dettes.|Flux externe : avec l'extérieur. Flux interne : à l'intérieur de l'entreprise."],
+["Analyse des flux", "Chaque flux a une origine (ressource) et une destination (emploi). Total des emplois = total des ressources.|Exemple : achat au comptant de marchandises pour 100 000 FC. Ressource : caisse. Emploi : achat de marchandises."],
+["Enregistrement des flux dans les comptes", "La ressource s'inscrit au crédit, l'emploi au débit.|Exemple : débit 601 Achats de marchandises 100 000 ; crédit 571 Caisse 100 000."]]],
+["Le compte et la partie double", [
+["Définition, terminologie et présentation", "Le compte est un tableau qui suit les variations d'un élément. Il a un numéro et un intitulé.|Présentation en T : Débit à gauche, Crédit à droite.|Débiter : inscrire à gauche. Créditer : inscrire à droite. Solde : différence entre les deux totaux, débiteur ou créditeur."],
+["Fonctionnement des comptes", "Actif : augmente au débit, diminue au crédit.|Passif : augmente au crédit, diminue au débit.|Charges : au débit. Produits : au crédit."],
+["Partie double et jeu des comptes", "Toute opération touche au moins deux comptes et le total des débits égale le total des crédits.|Exemple : l'exploitant apporte 500 000 FC en caisse. Débit 571 Caisse, crédit 101 Capital."],
+["Le ticket comptable et applications", "Le ticket comptable (ou pièce d'imputation) indique la date, le libellé, les comptes et les montants à enregistrer.|Application : retrait de 50 000 FC de la banque pour la caisse.|Corrigé : débit 571 Caisse 50 000 ; crédit 521 Banques 50 000."]]],
+["Le plan comptable", [
+["Codification et classification", "Le plan comptable est la liste organisée des comptes. Le premier chiffre indique la classe, les suivants précisent le compte (4, puis 41, puis 411).|Classes de bilan : 1 à 5. Classes de gestion : 6 à 8. Classe 9 : engagements et comptabilité analytique."],
+["Nomenclature des comptes", "1 Ressources durables ; 2 Actif immobilisé ; 3 Stocks ; 4 Tiers ; 5 Trésorerie.|6 Charges et 7 Produits des activités ordinaires ; 8 Autres charges et produits.|Exemples : 101 Capital, 311 Marchandises, 401 Fournisseurs, 411 Clients, 521 Banques, 571 Caisse, 601 Achats, 701 Ventes."]]],
+["Le journal", [
+["Définition, sortes et présentation", "Le journal est le livre où les opérations sont enregistrées jour par jour.|Sortes : journal unique (général), journaux auxiliaires, journal centralisateur.|Chaque article contient : date, numéros et intitulés des comptes, montants au débit et au crédit, libellé et référence de la pièce."],
+["Règles, libellés et contrôles", "Écrire dans l'ordre des dates, sans blanc, rature ni effacement. On inscrit d'abord les comptes débités, puis les comptes crédités.|Le libellé explique l'opération : « Facture n° 15 du fournisseur Kabila ».|Contrôle : additionner tous les débits, puis tous les crédits. Les deux totaux doivent être égaux."],
+["Applications", "Le 3 mai, vente au comptant de marchandises pour 80 000 FC.|Corrigé : débit 571 Caisse 80 000 ; crédit 701 Ventes de marchandises 80 000 ; libellé : vente au comptant."]]],
+["Opérations d'achat et de vente", [
+["Généralités", "La facture montre le prix, les réductions, les frais et la TVA (16 % en RDC).|Réductions commerciales : rabais, remise, ristourne. Réduction financière : escompte."],
+["Opérations d'achat", "Achat à crédit : débit 601 Achats de marchandises ; crédit 401 Fournisseurs.|Avec TVA, on débite aussi 4452 TVA récupérable et le fournisseur est crédité du montant total."],
+["Opérations de vente", "Vente à crédit : débit 411 Clients ; crédit 701 Ventes de marchandises.|Avec TVA, le client est débité du total et on crédite 4431 TVA facturée."],
+["Applications", "Achat à crédit de 200 000 FC hors TVA, TVA 16 %.|Corrigé : TVA = 32 000. Débit 601 : 200 000 ; débit 4452 : 32 000 ; crédit 401 : 232 000."]]],
+["Rapprochement et journaux auxiliaires", [
+["Rapprochement des comptes de tiers", "On compare le compte tenu par l'entreprise avec le relevé envoyé par le tiers (client, fournisseur).|L'état de rapprochement liste les écarts : facture ou paiement oublié, erreur de montant.|Application : notre compte indique une dette de 300 000, le fournisseur réclame 340 000. Il faut chercher la pièce de 40 000."],
+["Les journaux auxiliaires", "Ils divisent le travail : achats, ventes, caisse, banque et opérations diverses."],
+["Le journal centralisateur", "À la fin de la période, on y reporte les totaux de chaque journal auxiliaire.|Ses totaux débit et crédit doivent être égaux.|Application : achats du mois 900 000 à crédit. Centralisation : débit 601, crédit 401, 900 000."]]],
+["Le grand livre et la balance", [
+["Le grand livre", "C'est l'ensemble des comptes de l'entreprise.|Sortes : livre relié, fiches, feuilles mobiles, grand livre informatisé ; général ou auxiliaires.|On reporte chaque montant du journal dans le compte concerné, avec la date et le libellé."],
+["La balance", "Tableau de tous les comptes avec leurs totaux et leurs soldes.|Sortes : à 4, 6 ou 8 colonnes ; avant ou après inventaire.|Présentation à 4 colonnes : total débit, total crédit, solde débiteur, solde créditeur."],
+["Applications", "Comptes : Caisse débit 500 000, crédit 100 000 ; Capital crédit 500 000 ; Achats débit 100 000.|Corrigé : soldes débiteurs 400 000 + 100 000 = 500 000 ; solde créditeur 500 000. La balance est équilibrée."]]],
+["Correction des erreurs", [
+["Définition et sortes d'erreurs", "Une erreur est une inscription inexacte dans les livres.|Sortes : montant faux, mauvais compte, sens inversé, omission, double enregistrement. La balance ne les détecte pas toutes."],
+["Correction des erreurs", "On ne rature pas et on n'efface pas.|Méthode OHADA : réécrire l'écriture fausse en négatif, puis passer l'écriture correcte.|Autre méthode étudiée : la contre-passation (inverser débit et crédit).|Montant trop faible : écriture complémentaire. Omission : enregistrer l'opération."],
+["Applications", "Une vente au comptant de 45 000 a été enregistrée pour 54 000.|Corrigé : passer 571 et 701 pour -54 000, puis débit 571 et crédit 701 pour 45 000."]]]
+].map(([titre, l]) => ({ titre, lecons: l.map(([t, x]) => ({ titre: t, texte: x.split("|") })) }));
