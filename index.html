@@ -82,9 +82,18 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #puces .puce{padding:12px 4px;text-align:center}
 @keyframes entree{from{opacity:0;transform:translateY(10px)}}
 .ecran.actif,.rang{animation:entree .3s ease-out}
+.ouverture{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:#fff;color:#17181C;animation:fin .5s ease 3s forwards}
+.ouverture img{width:72px;height:72px;border-radius:18px;animation:pop .8s ease-out both}
+.ouverture p{font-weight:600;line-height:1.6;max-width:260px;animation:monte .7s ease-out .5s both}
+.ouverture i{width:72px;height:3px;background:linear-gradient(90deg,#1D4ED8 33%,#FACC15 33% 66%,#DC2626 66%);transform-origin:left;animation:ligne 2.2s ease-in-out .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}60%{transform:scale(1.08)}}
+@keyframes monte{from{opacity:0;transform:translateY(12px)}}
+@keyframes ligne{from{transform:scaleX(0)}}
+@keyframes fin{to{opacity:0;visibility:hidden}}
 </style>
 </head>
 <body>
+<div class="ouverture"><img src="icon-512.png" alt="Madi School"><p>Accompagnement scolaire, pour une meilleure formation</p><i></i></div>
 
 <div class="app" id="app">
   <header class="barre-haut">
@@ -93,7 +102,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   </header>
 
   <section class="ecran actif" id="ecranConnexion">
-    <img src="icon-512.png" alt="" style="width:88px;height:88px;border-radius:20px;margin-bottom:16px"><h1>Madi School</h1><div class="drapeau"></div>
+    <img src="icon-512.png" alt="" style="width:64px;height:64px;border-radius:16px;margin-bottom:16px"><h1>Madi School</h1><div class="drapeau"></div>
     <form id="formConnexion">
       <label class="champ">Email<input id="connexionEmail" type="email" required></label>
       <label class="champ">Mot de passe<input id="connexionMdp" type="password" required></label>
@@ -188,7 +197,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
   <h2>Thème</h2>
   <div class="segments"><button data-theme-choix="clair">Clair</button><button data-theme-choix="sombre">Sombre</button></div>
   <button class="btn secondaire" data-quitter style="margin-top:auto">Se déconnecter</button>
-  <small style="color:var(--muted);text-align:center;margin-top:10px">Version 6</small>
+  <small style="color:var(--muted);text-align:center;margin-top:10px">Version 7</small>
 </aside>
 
 <script src="cours.js"></script>
