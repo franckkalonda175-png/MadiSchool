@@ -19,15 +19,62 @@ const PROGRAMME = {
       {
         nom: "Comptabilité générale",
         chapitres: [{
-          titre: "Généralités sur la comptabilité",
-          lecons: [{
-            titre: "Définition de la comptabilité",
-            image: "comptabilite-1-1.jpg",
-            texte: [
-              "La comptabilité enregistre toutes les opérations d'une entreprise : achats, ventes, salaires et dépenses.",
-              "Elle permet de savoir si l'entreprise gagne ou perd de l'argent, et de le prouver avec des documents.",
-            ],
-          }],
+          titre: "L'entreprise et l'introduction à la comptabilité",
+          lecons: [
+ {
+  "titre": "Définition et rôle de l'entreprise",
+  "texte": [
+   "Une entreprise est une organisation qui réunit des personnes, du matériel et de l'argent pour produire des biens ou rendre des services destinés à la vente. Son but est de dégager un bénéfice.",
+   "Elle utilise des ressources (ce qui entre) pour obtenir des produits ou des services (ce qui sort). Exemple : un moulin reçoit du maïs, de l'électricité et du travail, puis vend de la farine.",
+   "Rôle économique : elle crée de la richesse et répond aux besoins des consommateurs.",
+   "Rôle social : elle donne des emplois, verse des salaires et paie des impôts qui financent les services publics."
+  ]
+ },
+ {
+  "titre": "La classification des entreprises",
+  "texte": [
+   "Selon l'activité : le secteur primaire exploite la nature (agriculture, pêche, mines), le secondaire transforme (usine, menuiserie), le tertiaire vend des services ou des marchandises (transport, banque, commerce).",
+   "Selon la taille, mesurée surtout par le nombre de travailleurs et le chiffre d'affaires : micro-entreprise, petite et moyenne entreprise (PME), grande entreprise.",
+   "Selon la forme juridique : dans l'entreprise individuelle, le propriétaire répond des dettes sur tous ses biens. La société est une personne morale avec son propre patrimoine ; dans une SARL, les associés ne risquent en principe que leurs apports."
+  ]
+ },
+ {
+  "titre": "Les fonctions de l'entreprise",
+  "texte": [
+   "Fonction de production : fabriquer le bien ou réaliser le service.",
+   "Fonction commerciale : acheter ce qu'il faut, puis faire connaître et vendre les produits.",
+   "Fonction financière : trouver l'argent nécessaire et veiller à pouvoir payer les dépenses.",
+   "Fonction administrative (direction) : prévoir, organiser, commander, coordonner et contrôler.",
+   "Ces fonctions dépendent les unes des autres : bien produire ne suffit pas si l'on vend mal ou si la caisse est mal tenue."
+  ]
+ },
+ {
+  "titre": "La comptabilité générale : définition et objet",
+  "texte": [
+   "La comptabilité générale est une technique qui enregistre, classe et résume en argent les opérations d'une entreprise, à partir de pièces justificatives.",
+   "Son objet est de donner une image fidèle de ce que l'entreprise possède, de ce qu'elle doit et de son résultat.",
+   "Le bilan montre le patrimoine à une date précise. Le compte de résultat compare les produits et les charges d'une période : il y a bénéfice si les produits sont les plus élevés, perte dans le cas contraire.",
+   "Elle sert au dirigeant pour décider, aux banques pour prêter, à l'État pour calculer l'impôt, et comme preuve en justice."
+  ]
+ },
+ {
+  "titre": "Le système comptable OHADA",
+  "texte": [
+   "L'OHADA est l'Organisation pour l'Harmonisation en Afrique du Droit des Affaires. Créée en 1993, elle donne à ses 17 États membres des règles communes. La RDC en fait partie depuis 2012.",
+   "Son système comptable, le SYSCOHADA révisé, s'applique depuis le 1er janvier 2018. En RDC, il remplace l'ancien Plan Comptable Général Congolais (PCGC), que certains manuels citent encore.",
+   "Il permet de présenter les comptes de la même façon, de les comparer et de protéger les partenaires de l'entreprise."
+  ]
+ },
+ {
+  "titre": "Exercices d'application",
+  "texte": [
+   "1. Une coiffeuse travaille seule dans son salon à Lubumbashi. Classe son entreprise selon l'activité, la taille et la forme juridique.",
+   "2. Un boulanger achète de la farine, cuit du pain, le vend, puis demande un crédit pour un four. Nomme la fonction de chaque action.",
+   "Corrigé 1 : secteur tertiaire, micro-entreprise, entreprise individuelle.",
+   "Corrigé 2 : commerciale (achat), production, commerciale (vente), financière."
+  ]
+ }
+],
         }],
       },
       ...matieres(["Documentation commerciale", "Droit civil", "Fiscalité", "Mathématiques financières",
