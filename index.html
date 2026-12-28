@@ -90,19 +90,28 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 @keyframes monte{from{opacity:0;transform:translateY(12px)}}
 @keyframes ligne{from{transform:scaleX(0)}}
 @keyframes fin{to{opacity:0;visibility:hidden}}
+body.nuit{--bg:#0B1F3A;--card:#132C4F;--line:#2B4A75;--text:#F4F7FB;--muted:#B7C8E0;--accent:#8AB4FF;--gris:#7F95B5}
+.nav svg,.ico svg,.puce svg,.entree-menu svg,.rond svg{color:#111}
+body.nuit .nav svg,body.nuit .ico svg,body.nuit .puce svg,body.nuit .entree-menu svg,body.nuit .rond svg{color:#fff}
+.puce svg{width:14px;height:14px;vertical-align:-2px;margin-left:5px}
+.rond{width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0}
+.rond img{width:100%;height:100%;object-fit:cover}
+.choix{display:block;width:100%;text-align:left;padding:15px;margin-top:10px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-weight:500}
+.choix.bon{border-color:var(--ok)}.choix.faux{border-color:var(--danger)}
 </style>
 </head>
 <body>
-<div class="ouverture"><img src="icon-512.png" alt="Madi School"><p>Accompagnement scolaire, pour une meilleure formation</p><i></i></div>
+<div class="ouverture"><img src="data:image/png;base64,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" alt="Madi School"><p>Accompagnement scolaire, pour une meilleure formation</p><i></i></div>
 
 <div class="app" id="app">
   <header class="barre-haut">
     <button class="ico" id="btnMenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     Madi School
+    <button class="rond" data-profil aria-label="Profil" style="margin-left:auto"></button>
   </header>
 
   <section class="ecran actif" id="ecranConnexion">
-    <img src="icon-512.png" alt="" style="width:64px;height:64px;border-radius:16px;margin-bottom:16px"><h1>Madi School</h1><div class="drapeau"></div>
+    <img src="data:image/png;base64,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" alt="" style="width:64px;height:64px;border-radius:16px;margin-bottom:16px"><h1>Madi School</h1><div class="drapeau"></div>
     <form id="formConnexion">
       <label class="champ">Email<input id="connexionEmail" type="email" required></label>
       <label class="champ">Mot de passe<input id="connexionMdp" type="password" required></label>
@@ -136,6 +145,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 
   <section class="ecran" id="ecranCours">
     <h1>Cours</h1>
+    <input class="recherche" id="chercheCours" type="search" placeholder="Chercher un cours ou une leçon" style="margin:0 0 16px">
     <div class="puces" id="puces"></div>
     <div id="listeCours"></div>
   </section>
@@ -170,7 +180,18 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
     <div id="listeDico" style="margin-top:16px"></div>
   </section>
 
+  <section class="ecran" id="ecranQuiz">
+    <h1>Quiz</h1>
+    <div id="listeQuiz"></div>
+  </section>
+
+  <section class="ecran" id="ecranJeu">
+    <button class="retour" data-retour>← Retour</button>
+    <div id="jeu"></div>
+  </section>
+
   <section class="ecran" id="ecranProfil">
+    <button class="retour" data-retour>← Retour</button>
     <h1>Profil</h1>
     <div class="avatar">
       <div class="photo" id="photo"></div>
@@ -185,22 +206,24 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <nav class="nav">
   <button data-onglet="ecranAccueil"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Accueil</button>
   <button data-onglet="ecranCours"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Cours</button>
-  <button data-onglet="ecranProfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profil</button>
+  <button data-onglet="ecranQuiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"/></svg>Quiz</button>
 </nav>
 
 <div class="voile" id="voile"></div>
 <aside class="tiroir">
   <strong style="font-size:18px">Madi School</strong>
+  <button class="entree-menu" data-profil><span class="rond"></span>Mon profil</button>
   <button class="entree-menu" id="btnDico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Dictionnaire</button>
   <h2>Taille du texte</h2>
   <div class="taille"><small>A</small><input type="range" id="taille" min="90" max="130" step="5"><span style="font-size:22px">A</span></div>
   <h2>Thème</h2>
   <div class="segments"><button data-theme-choix="clair">Clair</button><button data-theme-choix="sombre">Sombre</button></div>
   <button class="btn secondaire" data-quitter style="margin-top:auto">Se déconnecter</button>
-  <small style="color:var(--muted);text-align:center;margin-top:10px">Version 7</small>
+  <small style="color:var(--muted);text-align:center;margin-top:10px">Version 10</small>
 </aside>
 
 <script src="cours.js"></script>
+<script src="quiz.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const tous = (s) => document.querySelectorAll(s);
@@ -290,7 +313,8 @@ const rendus = {
     classeVue = classeVue || compte.classe;
     const verrou = (c) => CLASSES.indexOf(c) > CLASSES.indexOf(compte.classe);
     $("puces").replaceChildren(...CLASSES.map((c) => {
-      const p = element("button", "puce" + (c === classeVue ? " actif" : ""), c + (verrou(c) ? " 🔒" : ""));
+      const p = element("button", "puce" + (c === classeVue ? " actif" : ""), c);
+      if (verrou(c)) p.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>');
       p.onclick = () => { classeVue = c; rendus.ecranCours(); };
       return p;
     }));
@@ -482,6 +506,132 @@ $("btnLue").onclick = () => {
 appliquer();
 if (moi()) entrer(session());
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+<script>
+// Bouton retour du téléphone : une étape en arrière
+const actif = () => document.querySelector(".ecran.actif").id;
+const photo = (id) => ({ id, classeVue, matiere, chapitre, lecon });
+const public_ = (id) => id === "ecranConnexion" || id === "ecranInscription";
+function marquer(id) {
+  tous("[data-onglet]").forEach((b) => b.classList.toggle("actif", b.dataset.onglet === id));
+}
+function aller(id) {
+  if (actif() !== id) history.pushState(photo(id), "");
+  else history.replaceState(photo(id), "");
+  afficher(id);
+}
+function onglet(id) {
+  classeVue = null;
+  $("chercheCours").value = "";
+  marquer(id);
+  const avant = actif();
+  if (public_(avant) || avant === id) history.replaceState(photo(id), "");
+  else history.pushState(photo(id), "");
+  afficher(id);
+}
+window.onpopstate = (e) => {
+  menu(false);
+  if (!moi()) return afficher("ecranConnexion");
+  const s = e.state && !public_(e.state.id) ? e.state : { id: "ecranAccueil" };
+  if (s.matiere) ({ classeVue, matiere, chapitre, lecon } = s);
+  marquer(s.id);
+  afficher(s.id);
+};
+tous("[data-retour]").forEach((b) => (b.onclick = () => history.back()));
+history.replaceState(photo(actif()), "");
+
+// Recherche dans les cours, chapitres et leçons
+const simple = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const listeNormale = rendus.ecranCours;
+rendus.ecranCours = () => {
+  const q = simple($("chercheCours").value.trim());
+  $("puces").style.display = q ? "none" : "";
+  if (!q) return listeNormale();
+  const compte = moi(), lignes = [];
+  const ouvrir = (ecran, classe, m, c, l) => () => {
+    classeVue = classe; matiere = m; chapitre = c; lecon = l;
+    history.replaceState(photo("ecranCours"), "");
+    aller(ecran);
+  };
+  const ajouter = (titre, meta, action) => lignes.push(rang({ titre, meta, action }));
+  CLASSES.slice(0, CLASSES.indexOf(compte.classe) + 1).forEach((classe) => {
+    const { techniques, generaux } = coursDe(compte.option, classe);
+    [...techniques, ...generaux].forEach((m) => {
+      if (simple(m.nom).includes(q)) ajouter(m.nom, "Cours · " + classe, ouvrir("ecranMatiere", classe, m, 0, 0));
+      m.chapitres.forEach((ch, c) => {
+        if (simple(ch.titre).includes(q)) ajouter(ch.titre, "Chapitre · " + m.nom, ouvrir("ecranChapitre", classe, m, c, 0));
+        ch.lecons.forEach((le, l) => {
+          if (simple(le.titre + " " + le.texte.join(" ")).includes(q)) ajouter(le.titre, "Leçon · " + ch.titre, ouvrir("ecranLecon", classe, m, c, l));
+        });
+      });
+    });
+  });
+  $("listeCours").replaceChildren(lignes.length ? groupe(lignes) : element("div", "bloc", "Aucun résultat."));
+};
+$("chercheCours").oninput = () => rendus.ecranCours();
+</script>
+<script>
+// Profil : icône ou photo en haut et dans le menu
+function avatars() {
+  const c = moi();
+  if (!c) return;
+  tous(".rond").forEach((r) => {
+    if (c.photo) { const i = element("img"); i.src = c.photo; i.alt = ""; r.replaceChildren(i); }
+    else r.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>';
+  });
+}
+tous("[data-profil]").forEach((b) => (b.onclick = () => { menu(false); aller("ecranProfil"); }));
+const profil = rendus.ecranProfil;
+rendus.ecranProfil = () => { profil(); avatars(); };
+const accueil = rendus.ecranAccueil;
+rendus.ecranAccueil = () => { accueil(); avatars(); };
+
+// Quiz
+let quiz = null;
+const scores = () => lire("madi_quiz_" + session(), {});
+rendus.ecranQuiz = () => {
+  const c = moi(), liste = QUIZ[c.option]?.[c.classe];
+  $("listeQuiz").replaceChildren(liste
+    ? groupe(liste.map(([titre, questions]) => rang({ titre, meta: titre in scores() ? `Meilleur score : ${scores()[titre]} / ${questions.length}` : `${questions.length} questions`, lue: scores()[titre] === questions.length, action: () => { quiz = { titre, questions, n: 0, score: 0 }; aller("ecranJeu"); } })))
+    : element("div", "bloc", "Les quiz de ton option arrivent bientôt."));
+};
+rendus.ecranJeu = () => {
+  if (!quiz) return;
+  const { titre, questions, n, score } = quiz;
+  if (n >= questions.length) {
+    const s = scores();
+    s[titre] = Math.max(score, s[titre] || 0);
+    ecrire("madi_quiz_" + session(), s);
+    const encore = element("button", "btn", "Recommencer");
+    encore.onclick = () => { quiz.n = 0; quiz.score = 0; rendus.ecranJeu(); };
+    $("jeu").replaceChildren(element("h1", "", `${score} / ${questions.length}`), element("div", "bloc", titre), encore);
+    return;
+  }
+  const [question, bonne, ...fausses] = questions[n];
+  let repondu = false;
+  const suite = element("button", "btn", "Continuer");
+  suite.style.display = "none";
+  suite.onclick = () => { quiz.n++; rendus.ecranJeu(); };
+  const boutons = [bonne, ...fausses].sort(() => Math.random() - 0.5).map((texte) => {
+    const b = element("button", "choix", texte);
+    b.onclick = () => {
+      if (repondu) return;
+      repondu = true;
+      if (texte === bonne) quiz.score++;
+      boutons.forEach((x) => x.textContent.startsWith(bonne) && (x.classList.add("bon"), (x.textContent = bonne + " ✓")));
+      if (texte !== bonne) { b.classList.add("faux"); b.textContent = texte + " ✗"; }
+      suite.style.display = "block";
+    };
+    return b;
+  });
+  $("jeu").replaceChildren(element("p", "surtitre", `${titre} · ${n + 1} / ${questions.length}`), element("h1", "", question), ...boutons, suite);
+};
+
+// Garder les données sur le téléphone et préparer les images des leçons hors ligne
+navigator.storage?.persist?.();
+const images = Object.values(PROGRAMME).flatMap((o) => Object.values(o).flat()).flatMap((m) => m.chapitres).flatMap((c) => c.lecons).map((l) => l.image).filter(Boolean);
+navigator.serviceWorker?.ready.then(() => images.forEach((u) => fetch(u).catch(() => {})));
+avatars();
 </script>
 </body>
 </html>
