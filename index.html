@@ -124,6 +124,10 @@ body.nuit .btn{color:#fff}
 .lecon[open] summary::after{transform:rotate(180deg)}
 .lecon .contenu{padding:0 16px 16px;font-size:17px}
 .question{margin-bottom:22px}.question .choix.pris{border-color:#1CB0F6}
+.fleche,.lecon summary::after{display:none}
+.lecon summary .etat{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+.lecon summary .etat.fini{color:#46A302}
+.lecon .jauge{margin:0 16px 12px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -248,7 +252,7 @@ body.nuit .btn{color:#fff}
     <div class="taille" style="margin-top:14px"><small>A</small><input type="range" id="taille" min="90" max="130" step="5"><span style="font-size:22px">A</span></div>
   </div>
   <h2>Compte</h2><div class="groupe"><button class="rang" data-quitter style="color:var(--danger)"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Se déconnecter</button></div>
-  <small style="color:var(--muted);text-align:center;margin-top:auto;padding-top:16px">Version 11</small>
+  <small style="color:var(--muted);text-align:center;margin-top:auto;padding-top:16px">Version 12</small>
 </aside>
 
 <script src="cours.js"></script>
@@ -751,5 +755,99 @@ rendus.ecranQuiz = () => {
 };
 avatars();
 </script>
+<script>
+// Lecture mesurée : descente dans la leçon + temps passé
+const lectures = () => lire("madi_pct_" + session(), {});
+const avancement = (id) => (lues().includes(id) ? 100 : lectures()[id] || 0);
+bilan = (classe, m, seul) => {
+  let total = 0, finies = 0, somme = 0;
+  m.chapitres.forEach((ch, c) => {
+    if (seul !== undefined && c !== seul) return;
+    ch.lecons.forEach((_, l) => {
+      const p = avancement([moi().option, classe, m.nom, c, l].join("|"));
+      total++; somme += p; if (p === 100) finies++;
+    });
+  });
+  return { total, lu: finies || (somme ? "0" : 0), pct: total ? Math.round(somme / total) : 0, fini: total > 0 && finies === total };
+};
+
+let ouvrirLecon = null;
+rendus.ecranChapitre = () => {
+  const ch = matiere.chapitres[chapitre];
+  $("numChapitre").textContent = "Chapitre " + (chapitre + 1);
+  $("titreChapitre").textContent = ch.titre;
+  if (!ch.lecons.length) return $("listeLecons").replaceChildren(element("div", "bloc", "Les leçons seront bientôt disponibles."));
+  $("listeLecons").replaceChildren(groupe(ch.lecons.map((le, l) => {
+    const id = idLecon(chapitre, l);
+    const d = element("details", "lecon"), s = element("summary"), etat = element("span", "etat");
+    const jauge = element("div", "jauge"), barre = element("span"), corps = element("div", "contenu");
+    s.append(element("span", "num", l + 1), element("span", "", le.titre), etat);
+    jauge.append(barre);
+    corps.append(...le.texte.map((t) => element("p", "", t)));
+    d.append(s, jauge, corps);
+    d.dataset.id = id;
+    d.dataset.duree = Math.max(5, Math.round(le.texte.join(" ").split(/\s+/).length / 4));
+    d.montrer = (p) => { barre.style.width = p + "%"; etat.textContent = p === 100 ? "Lu ✓" : p ? p + " %" : ""; etat.classList.toggle("fini", p === 100); };
+    d.montrer(avancement(id));
+    if (ouvrirLecon === l) d.open = true;
+    return d;
+  })));
+  ouvrirLecon = null;
+};
+const temps = {};
+setInterval(() => {
+  if (document.hidden || !moi() || actif() !== "ecranChapitre" || document.body.classList.contains("menu-ouvert")) return;
+  // Seule la première leçon ouverte et visible compte
+  const d = [...tous("#listeLecons details[open]")].find((x) => {
+    const r = x.querySelector(".contenu").getBoundingClientRect();
+    return r.bottom > 80 && r.top < innerHeight - 80;
+  });
+  if (!d) return;
+  const id = d.dataset.id, r = d.querySelector(".contenu").getBoundingClientRect();
+  temps[id] = (temps[id] || 0) + 1;
+  const vu = Math.min(1, Math.max(0, (innerHeight - 80 - r.top) / (r.height || 1)));
+  const p = Math.round(Math.min(vu, temps[id] / d.dataset.duree) * 100);
+  if (p > avancement(id)) {
+    const tout = lectures();
+    tout[id] = p;
+    ecrire("madi_pct_" + session(), tout);
+    if (p === 100) ecrire("madi_lues_" + session(), [...new Set([...lues(), id])]);
+    d.montrer(p);
+  }
+}, 1000);
+
+// Une leçon trouvée par la recherche s'ouvre dans son chapitre
+const allerAvant = aller;
+aller = (id) => {
+  if (id === "ecranLecon") { ouvrirLecon = lecon; id = "ecranChapitre"; }
+  allerAvant(id);
+};
+
+// Le retour du téléphone ferme d'abord le menu
+const retourAvant = window.onpopstate;
+window.onpopstate = (e) => {
+  if (document.body.classList.contains("menu-ouvert")) { history.pushState(photo(actif()), ""); return menu(false); }
+  retourAvant(e);
+};
+
+// Email correct et unique, mot de passe fort
+$("insMdp").minLength = 8;
+$("insMdp").parentElement.firstChild.textContent = "Mot de passe (8 caractères, majuscule, minuscule, chiffre)";
+const inscrire = $("formInscription").onsubmit;
+let enCours = false;
+$("formInscription").onsubmit = async (e) => {
+  e.preventDefault();
+  if (enCours) return;
+  const email = $("insEmail").value.trim().toLowerCase(), mdp = $("insMdp").value, erreur = $("erreurInscription");
+  erreur.textContent = "";
+  if (!/^[a-z0-9](\.?[a-z0-9_+-])*@([a-z0-9-]+\.)+[a-z]{2,}$/.test(email) || /@(gmail\.(?!com$)|gmai\.|gmial\.|gamil\.)/.test(email))
+    return (erreur.textContent = "Adresse email incorrecte. Exemple : nom@gmail.com");
+  if (mdp.length < 8 || !/[a-z]/.test(mdp) || !/[A-Z]/.test(mdp) || !/\d/.test(mdp))
+    return (erreur.textContent = "Mot de passe trop faible : 8 caractères avec majuscule, minuscule et chiffre.");
+  enCours = true;
+  try { await inscrire(e); } finally { enCours = false; }
+};
+</script>
 </body>
 </html>
+
