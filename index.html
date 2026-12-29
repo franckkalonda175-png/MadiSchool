@@ -98,7 +98,34 @@ body.nuit .nav svg,body.nuit .ico svg,body.nuit .puce svg,body.nuit .entree-menu
 .rond img{width:100%;height:100%;object-fit:cover}
 .choix{display:block;width:100%;text-align:left;padding:15px;margin-top:10px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-weight:500}
 .choix.bon{border-color:var(--ok)}.choix.faux{border-color:var(--danger)}
+/* Style vif et arrondi */
+:root{--bg:#FFFFFF;--ok:#58CC02}
+body{font-family:Nunito,Inter,system-ui,sans-serif}
+h1{font-weight:800}
+.btn{background:#58CC02;color:#fff;border-radius:16px;box-shadow:0 4px 0 #46A302;font-weight:800}
+body.nuit .btn{color:#fff}
+.btn:active,.livre:active{transform:translateY(3px);box-shadow:none}
+.btn:disabled{box-shadow:none}
+.groupe,.bloc{border-width:2px}
+.num{width:40px;height:40px;border-radius:50%;background:#58CC02;color:#fff;box-shadow:0 4px 0 #46A302;font-size:16px}
+.tiroir{background:var(--bg);width:min(88%,340px)}
+.tiroir .groupe{background:var(--card);flex-shrink:0}
+.tiroir .rang{font-weight:700}
+.compte{display:flex;align-items:center;gap:12px;text-align:left}
+.compte b{display:block;font-size:17px}.compte small{color:var(--muted)}
+.compte .rond{width:52px;height:52px}
+.livres{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}
+.livre{position:relative;aspect-ratio:3/4;border-radius:6px 14px 14px 6px;padding:14px 12px 14px 22px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 0 rgba(0,0,0,.25);overflow:hidden}
+.livre::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:3px;background:rgba(255,255,255,.45)}
+.livre b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}.livre small{font-weight:700;opacity:.9}
+.lecon{border-bottom:2px solid var(--line)}.lecon:last-child{border:none}
+.lecon summary{display:flex;gap:12px;align-items:center;padding:16px;font-weight:700;list-style:none;cursor:pointer}
+.lecon summary::after{content:"▾";margin-left:auto;transition:transform .2s}
+.lecon[open] summary::after{transform:rotate(180deg)}
+.lecon .contenu{padding:0 16px 16px;font-size:17px}
+.question{margin-bottom:22px}.question .choix.pris{border-color:#1CB0F6}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="ouverture"><img src="data:image/png;base64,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" alt="Madi School"><p>Accompagnement scolaire, pour une meilleure formation</p><i></i></div>
@@ -211,15 +238,17 @@ body.nuit .nav svg,body.nuit .ico svg,body.nuit .puce svg,body.nuit .entree-menu
 
 <div class="voile" id="voile"></div>
 <aside class="tiroir">
-  <strong style="font-size:18px">Madi School</strong>
-  <button class="entree-menu" data-profil><span class="rond"></span>Mon profil</button>
-  <button class="entree-menu" id="btnDico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Dictionnaire</button>
-  <h2>Taille du texte</h2>
-  <div class="taille"><small>A</small><input type="range" id="taille" min="90" max="130" step="5"><span style="font-size:22px">A</span></div>
-  <h2>Thème</h2>
-  <div class="segments"><button data-theme-choix="clair">Clair</button><button data-theme-choix="sombre">Sombre</button></div>
-  <button class="btn secondaire" data-quitter style="margin-top:auto">Se déconnecter</button>
-  <small style="color:var(--muted);text-align:center;margin-top:10px">Version 10</small>
+  <button class="compte" data-profil><span class="rond"></span><span><b id="menuNom"></b><small id="menuInfo"></small></span></button>
+  <h2>Application</h2><div class="groupe">
+    <button class="rang" data-profil><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Mon profil</button>
+    <button class="rang" id="btnDico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Dictionnaire</button>
+  </div>
+  <h2>Apparence</h2><div class="groupe" style="padding:14px">
+    <div class="segments"><button data-theme-choix="clair">Clair</button><button data-theme-choix="sombre">Sombre</button></div>
+    <div class="taille" style="margin-top:14px"><small>A</small><input type="range" id="taille" min="90" max="130" step="5"><span style="font-size:22px">A</span></div>
+  </div>
+  <h2>Compte</h2><div class="groupe"><button class="rang" data-quitter style="color:var(--danger)"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Se déconnecter</button></div>
+  <small style="color:var(--muted);text-align:center;margin-top:auto;padding-top:16px">Version 11</small>
 </aside>
 
 <script src="cours.js"></script>
@@ -631,6 +660,95 @@ rendus.ecranJeu = () => {
 navigator.storage?.persist?.();
 const images = Object.values(PROGRAMME).flatMap((o) => Object.values(o).flat()).flatMap((m) => m.chapitres).flatMap((c) => c.lecons).map((l) => l.image).filter(Boolean);
 navigator.serviceWorker?.ready.then(() => images.forEach((u) => fetch(u).catch(() => {})));
+avatars();
+</script>
+<script>
+const COULEURS = ["#1CB0F6", "#58A700", "#CE5FE0", "#E5484D", "#D97706", "#3B5BDB"];
+const avatarsAvant = avatars;
+avatars = () => {
+  avatarsAvant();
+  const c = moi();
+  if (c) { $("menuNom").textContent = c.nom + " " + c.postnom; $("menuInfo").textContent = c.option + " · " + c.classe; }
+};
+$("btnMenu").onclick = () => { avatars(); menu(true); };
+
+// Un livre par cours
+const coursAvant = rendus.ecranCours;
+rendus.ecranCours = () => {
+  coursAvant();
+  const compte = moi();
+  if ($("chercheCours").value.trim() || CLASSES.indexOf(classeVue) > CLASSES.indexOf(compte.classe)) return;
+  const { techniques, generaux } = coursDe(compte.option, classeVue);
+  const annee = classeVue + " année";
+  const etagere = element("div", "livres");
+  [...techniques, ...generaux].forEach((m, i) => {
+    const livre = element("button", "livre");
+    livre.style.background = COULEURS[i % COULEURS.length];
+    livre.innerHTML = '<svg viewBox="0 0 24 24"><path d="M2 5c4-2 7-1 10 1 3-2 6-3 10-1v14c-4-2-7-1-10 1-3-2-6-3-10-1zM12 6v14"/></svg>';
+    livre.append(element("b", "", m.nom), element("small", "", annee));
+    livre.onclick = () => { matiere = m; aller("ecranMatiere"); };
+    etagere.append(livre);
+  });
+  $("listeCours").replaceChildren(etagere);
+};
+
+// Leçons qui se déplient sur la même page
+rendus.ecranChapitre = () => {
+  const ch = matiere.chapitres[chapitre];
+  $("numChapitre").textContent = "Chapitre " + (chapitre + 1);
+  $("titreChapitre").textContent = ch.titre;
+  if (!ch.lecons.length) return $("listeLecons").replaceChildren(element("div", "bloc", "Les leçons seront bientôt disponibles."));
+  $("listeLecons").replaceChildren(groupe(ch.lecons.map((le, l) => {
+    const d = element("details", "lecon"), s = element("summary");
+    const id = idLecon(chapitre, l), titre = element("span", "", le.titre);
+    s.append(element("span", "num", l + 1), titre);
+    const corps = element("div", "contenu");
+    corps.append(...le.texte.map((t) => element("p", "", t)));
+    const b = element("button", "btn");
+    const etat = () => { const lu = lues().includes(id); b.textContent = lu ? "Leçon lue ✓" : "J'ai lu cette leçon"; b.disabled = lu; };
+    b.onclick = () => { ecrire("madi_lues_" + session(), [...new Set([...lues(), id])]); etat(); };
+    etat();
+    corps.append(b);
+    d.append(s, corps);
+    return d;
+  })));
+};
+
+// Quiz mélangé : on répond à tout, puis on valide
+const melanger = (t) => [...t].sort(() => Math.random() - 0.5);
+function questionsDe(c) {
+  const compta = (QUIZ[c.option]?.[c.classe] || []).flatMap(([, q]) => q.map((x) => ["Comptabilité générale", x]));
+  const autres = (QUIZ_AUTRES[c.option]?.[c.classe] || []).flatMap(([nom, q]) => q.map((x) => [nom, x]));
+  return melanger([...melanger(compta).slice(0, 5), ...melanger(autres).slice(0, 5)]);
+}
+rendus.ecranQuiz = () => {
+  const liste = questionsDe(moi());
+  if (!liste.length) return $("listeQuiz").replaceChildren(element("div", "bloc", "Les quiz de ton option arrivent bientôt."));
+  const reponses = [];
+  const cartes = liste.map(([cours, [question, bonne, ...fausses]], n) => {
+    const carte = element("div", "bloc question");
+    carte.append(element("p", "surtitre", `${cours} · question ${n + 1}`), element("h3", "", question));
+    const boutons = melanger([bonne, ...fausses]).map((texte) => {
+      const b = element("button", "choix", texte);
+      b.onclick = () => { boutons.forEach((x) => x.classList.remove("pris")); b.classList.add("pris"); reponses[n] = { b, bonne: texte === bonne }; };
+      return b;
+    });
+    carte.append(...boutons);
+    return { carte, boutons, bonne };
+  });
+  const valider = element("button", "btn", "Valider"), resultat = element("h1");
+  valider.onclick = () => {
+    if (reponses.filter(Boolean).length < liste.length) return (resultat.textContent = "Réponds à toutes les questions.");
+    cartes.forEach(({ boutons, bonne }, n) => {
+      boutons.forEach((x) => { x.disabled = true; if (x.textContent === bonne) x.classList.add("bon"); });
+      if (!reponses[n].bonne) reponses[n].b.classList.add("faux");
+    });
+    resultat.textContent = `Ton score : ${reponses.filter((r) => r.bonne).length} / ${liste.length}`;
+    valider.textContent = "Nouveau quiz";
+    valider.onclick = () => { rendus.ecranQuiz(); window.scrollTo(0, 0); };
+  };
+  $("listeQuiz").replaceChildren(...cartes.map((c) => c.carte), resultat, valider);
+};
 avatars();
 </script>
 </body>
