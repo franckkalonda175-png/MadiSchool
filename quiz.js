@@ -45,3 +45,12 @@ const QUIZ = { "Commercial et gestion": { "1ère": [
 ["La méthode OHADA corrige d'abord par une écriture", "en négatif", "au crayon", "en double"],
 ["Une opération oubliée est une erreur", "d'omission", "de sens", "de calcul de TVA"]]]
 ] } };
+
+// Autres cours de 1ère (pour mélanger les questions)
+const QUIZ_AUTRES = { "Commercial et gestion": { "1ère": [
+["Droit civil", [["On devient majeur en RDC à", "18 ans", "15 ans", "25 ans"], ["Une personne morale est par exemple", "une société", "un élève", "une table"]]],
+["Fiscalité", [["La TVA est un impôt", "indirect", "direct", "facultatif"], ["L'impôt sert surtout à financer", "les dépenses publiques", "les dettes privées", "la publicité"]]],
+["Informatique", [["Le cerveau de l'ordinateur est", "le processeur", "l'écran", "la souris"], ["Un tableur sert surtout à", "faire des calculs", "retoucher des photos", "téléphoner"]]],
+["Mathématiques financières", [["15 % de 200 000 FC font", "30 000 FC", "15 000 FC", "3 000 FC"], ["L'intérêt simple de 100 000 FC à 10 % pendant 2 ans est", "20 000 FC", "10 000 FC", "21 000 FC"]]],
+["Documentation commerciale", [["Le document qui réclame le prix d'une vente est", "la facture", "le bon de commande", "le curriculum vitae"], ["Le document qui accompagne les marchandises livrées est", "le bon de livraison", "le relevé bancaire", "la fiche de paie"]]]
+] } };
